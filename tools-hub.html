@@ -49,6 +49,9 @@ button,[role="button"],select,input:not([type="checkbox"]):not([type="range"]){m
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 @media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:440px){.grid{grid-template-columns:1fr 1fr;gap:10px}}
+.grid.two{grid-template-columns:repeat(2,1fr)}
+@media(max-width:560px){.grid.two{grid-template-columns:1fr}}
+.mini b{word-break:break-word}
 .card{background:var(--surface);border:1px solid var(--border2);border-radius:var(--radius);padding:18px 16px;text-align:left;cursor:pointer;color:var(--text);width:100%;transition:border-color .15s, transform .15s}
 .card:hover{border-color:var(--accent);transform:translateY(-2px)}
 .card .icon{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;margin-bottom:12px}
@@ -128,7 +131,7 @@ footer{margin-top:28px;color:#64748b;font-size:13px;text-align:center;line-heigh
       <h1>Converters, calculators &amp; handy tools — <span>all in one place.</span></h1>
       <p>Free tools that work right here in your browser. Convert any unit, work out loans, BMI, age, discounts and more — no sign-up, nothing to install.</p>
       <div class="stats">
-        <div class="stat"><b>13</b><span>Tools</span></div>
+        <div class="stat"><b>15</b><span>Tools</span></div>
         <div class="stat"><b>11</b><span>Converter categories</span></div>
         <div class="stat"><b>110+</b><span>Units covered</span></div>
         <div class="stat"><b>Instant</b><span>Results as you type</span></div>
@@ -138,7 +141,7 @@ footer{margin-top:28px;color:#64748b;font-size:13px;text-align:center;line-heigh
     <div class="toolbar">
       <div class="search">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
-        <input id="searchInput" type="search" placeholder="Search tools — try “EMI”, “BMI”, “password”…" aria-label="Search tools">
+        <input id="searchInput" type="search" placeholder="Search tools — try “IP”, “EMI”, “BMI”, “password”…" aria-label="Search tools">
       </div>
       <div class="filters" id="filters">
         <button class="pill active" data-filter="all">All tools</button>
@@ -148,7 +151,23 @@ footer{margin-top:28px;color:#64748b;font-size:13px;text-align:center;line-heigh
       </div>
     </div>
 
-    <p class="section-label">Tap a tool to open it</p>
+    <p class="section-label">New — My Info tools</p>
+    <div class="grid two">
+      <button class="card" data-open-tool="myip">
+        <div class="icon" style="background:#082f49"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7dd3fc" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.9 5.7 3.9 9S14.5 18.4 12 21c-2.5-2.6-3.9-5.7-3.9-9S9.5 5.6 12 3z"/></svg></div>
+        <h3>What Is My IP?</h3>
+        <p>Your public IP address, city, country and internet provider — looked up live.</p>
+        <span class="tag">New</span>
+      </button>
+      <button class="card" data-open-tool="deviceinfo">
+        <div class="icon" style="background:#1e293b"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e2e8f0" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18.5h2"/></svg></div>
+        <h3>My Device &amp; Browser Info</h3>
+        <p>Browser, device, screen size, timezone and language of the device you're on.</p>
+        <span class="tag">New</span>
+      </button>
+    </div>
+
+    <p class="section-label">All tools — tap one to open it</p>
     <div class="grid" id="toolGrid"></div>
     <div class="empty" id="emptyState">No tool matches your search. Try “age”, “loan” or “convert”.</div>
 
@@ -159,9 +178,10 @@ footer{margin-top:28px;color:#64748b;font-size:13px;text-align:center;line-heigh
         <li><b style="color:#e2e8f0">Unit Converter</b> — for school, cooking, travel and DIY posts.</li>
         <li><b style="color:#e2e8f0">EMI &amp; Percentage Calculators</b> — for money and exam posts.</li>
         <li><b style="color:#e2e8f0">Word Counter</b> — for students and writers checking essays.</li>
+        <li><b style="color:#e2e8f0">What Is My IP</b> — for tech-help posts and anyone asking “what is my IP address?”.</li>
       </ol>
     </div>
-    <footer>OOPS ZONE Tools Hub • All calculations happen in your browser — your numbers are never sent anywhere.</footer>
+    <footer>OOPS ZONE Tools Hub • Calculations happen in your browser. Only the IP tool contacts a public IP service, to look up the connection you're on.</footer>
   </div>
 
   <!-- ============ UNIT CONVERTER ============ -->
@@ -396,6 +416,56 @@ footer{margin-top:28px;color:#64748b;font-size:13px;text-align:center;line-heigh
     <div class="result"><div class="lbl">Result</div><div class="big" id="rnOut">—</div></div>
   </section>
 
+  <!-- ============ WHAT IS MY IP ============ -->
+  <section class="panel" id="panel-myip">
+    <button class="backbtn" data-back>← All tools</button>
+    <h2>What Is My IP?</h2>
+    <p class="sub">The public IP address of the connection you're on right now, with the location and provider details a public IP service reports for it.</p>
+    <div class="result"><div class="lbl">Your public IP address</div><div class="big" id="ipOut">Looking up…</div><div class="kbd-note" id="ipStatus">Asking a public IP service…</div>
+      <div class="btn-row" style="margin-top:12px"><button class="btn" id="ipRefresh">Refresh lookup</button><button class="btn secondary" id="ipCopy">Copy IP address</button></div>
+    </div>
+    <div class="result-grid">
+      <div class="mini"><span>City</span><b id="ipCity">—</b></div>
+      <div class="mini"><span>Region / State</span><b id="ipRegion">—</b></div>
+      <div class="mini"><span>Country</span><b id="ipCountry">—</b></div>
+      <div class="mini"><span>Postal code</span><b id="ipPostal">—</b></div>
+      <div class="mini"><span>Internet provider (ISP)</span><b id="ipIsp">—</b></div>
+      <div class="mini"><span>Connection timezone</span><b id="ipTz">—</b></div>
+      <div class="mini"><span>Approx. latitude / longitude</span><b id="ipLatLon">—</b></div>
+      <div class="mini"><span>Currency</span><b id="ipCurrency">—</b></div>
+    </div>
+    <p class="kbd-note">Location is approximate — it shows the city your internet provider connects you through, not your exact address. The lookup uses the free public services ipapi.co and ipwho.is; your browser contacts them directly.</p>
+    <div class="btn-row"><button class="btn secondary" data-open-tool="deviceinfo">See my device &amp; browser info →</button></div>
+  </section>
+
+  <!-- ============ DEVICE & BROWSER INFO ============ -->
+  <section class="panel" id="panel-deviceinfo">
+    <button class="backbtn" data-back>← All tools</button>
+    <h2>My Device &amp; Browser Info</h2>
+    <p class="sub">What this browser reports about the device you're using. Read locally on your device — nothing is uploaded.</p>
+    <div class="result-grid" style="margin-top:0">
+      <div class="mini"><span>Browser</span><b id="diBrowser">—</b></div>
+      <div class="mini"><span>Operating system</span><b id="diOS">—</b></div>
+      <div class="mini"><span>Device type</span><b id="diDevice">—</b></div>
+      <div class="mini"><span>Device model</span><b id="diModel">—</b></div>
+      <div class="mini"><span>Screen size</span><b id="diScreen">—</b></div>
+      <div class="mini"><span>Window size</span><b id="diWindow">—</b></div>
+      <div class="mini"><span>Pixel ratio</span><b id="diPixelRatio">—</b></div>
+      <div class="mini"><span>Timezone</span><b id="diTz">—</b></div>
+      <div class="mini"><span>Local time</span><b id="diTime">—</b></div>
+      <div class="mini"><span>Language</span><b id="diLang">—</b></div>
+      <div class="mini"><span>All languages</span><b id="diLangs">—</b></div>
+      <div class="mini"><span>Online status</span><b id="diOnline">—</b></div>
+      <div class="mini"><span>Touch support</span><b id="diTouch">—</b></div>
+      <div class="mini"><span>Cookies enabled</span><b id="diCookies">—</b></div>
+      <div class="mini"><span>CPU cores</span><b id="diCores">—</b></div>
+      <div class="mini"><span>Device memory (approx.)</span><b id="diMemory">—</b></div>
+    </div>
+    <div class="field" style="margin-top:16px"><label>Full user agent string</label><textarea id="diUA" readonly style="min-height:84px"></textarea></div>
+    <div class="btn-row"><button class="btn" id="diCopy">Copy all details</button><button class="btn secondary" id="diRefresh">Refresh</button></div>
+    <div class="btn-row" style="margin-top:10px"><button class="btn secondary" data-open-tool="myip">See my IP address &amp; location →</button></div>
+  </section>
+
 </div>
 <div class="toast" id="toast">Copied ✓</div>
 
@@ -409,6 +479,8 @@ function copyText(txt, msg){ if(!txt) return; if(navigator.clipboard && navigato
 /* ---------- Tool catalogue ---------- */
 var TOOLS = [
  {id:"converter", cat:"converter", name:"Unit Converter", desc:"Length, weight, temperature, volume, speed, data & more — 110+ units.", tag:"Converter", color:"#2e1065", fg:"#c4b5fd", icon:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#c4b5fd" stroke-width="2"><path d="M8 3L4 7l4 4M4 7h16M16 21l4-4-4-4M20 17H4"/></svg>'},
+ {id:"myip", cat:"daily", name:"What Is My IP", desc:"Your public IP address, city, country, ISP and connection location.", tag:"Daily tool", color:"#082f49", fg:"#7dd3fc", icon:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7dd3fc" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.9 5.7 3.9 9S14.5 18.4 12 21c-2.5-2.6-3.9-5.7-3.9-9S9.5 5.6 12 3z"/></svg>'},
+ {id:"deviceinfo", cat:"daily", name:"My Device & Browser Info", desc:"Browser, device, screen size, timezone and language of this device.", tag:"Daily tool", color:"#1e293b", fg:"#e2e8f0", icon:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e2e8f0" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18.5h2"/></svg>'},
  {id:"calculator", cat:"calculator", name:"Calculator", desc:"Fast everyday calculator for sums, bills and homework.", tag:"Calculator", color:"#172554", fg:"#93c5fd", icon:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#93c5fd" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h.01M12 19h.01M16 19h.01"/></svg>'},
  {id:"percentage", cat:"calculator", name:"Percentage Calculator", desc:"Marks, discounts, growth — every percentage question solved.", tag:"Calculator", color:"#3b0764", fg:"#d8b4fe", icon:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#d8b4fe" stroke-width="2"><path d="M19 5L5 19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>'},
  {id:"emi", cat:"calculator", name:"EMI / Loan Calculator", desc:"Monthly EMI, total interest and total payment for any loan.", tag:"Calculator", color:"#052e16", fg:"#6ee7b7", icon:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#6ee7b7" stroke-width="2"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg>'},
@@ -447,6 +519,8 @@ function openTool(id){
   var p=$("panel-"+id); if(p) p.classList.add("open");
   window.scrollTo({top:0});
   if(id==="password") genPassword();
+  if(id==="myip") loadIp(false);
+  if(id==="deviceinfo") renderDeviceInfo();
   if(id==="age" && !$("ageOn").value) $("ageOn").value=new Date().toISOString().slice(0,10);
   if(id==="datediff" && !$("ddA").value){ $("ddA").value=new Date().toISOString().slice(0,10); }
 }
@@ -626,6 +700,145 @@ $("rnGen").addEventListener("click",function(){
   if(isNaN(min)||isNaN(max)||max<min){$("rnOut").textContent="Check min & max";return;}
   var out=[]; for(var i=0;i<count;i++){ var buf=new Uint32Array(1); crypto.getRandomValues(buf); out.push(min+(buf[0]%(max-min+1))); }
   $("rnOut").textContent=out.join("  •  ");
+});
+
+/* ---------- Featured / cross-link tool buttons ---------- */
+document.querySelectorAll("[data-open-tool]").forEach(function(b){ b.addEventListener("click",function(){ openTool(b.dataset.openTool); }); });
+
+/* ---------- What Is My IP ---------- */
+var ipLoaded=false, ipCurrent="";
+function fetchJson(url){
+  var ctrl=("AbortController" in window)?new AbortController():null;
+  var timer=ctrl?setTimeout(function(){ctrl.abort();},9000):null;
+  return fetch(url, ctrl?{signal:ctrl.signal}:undefined).then(function(r){
+    if(timer) clearTimeout(timer);
+    if(!r.ok) throw new Error("HTTP "+r.status);
+    return r.json();
+  });
+}
+function setIpField(id,val){ $(id).textContent=(val===undefined||val===null||val==="")?"Not available":val; }
+function showIp(d){
+  ipCurrent=d.ip||"";
+  $("ipOut").textContent=d.ip||"Not available";
+  $("ipStatus").textContent="Looked up just now for this connection.";
+  setIpField("ipCity",d.city); setIpField("ipRegion",d.region); setIpField("ipCountry",d.country);
+  setIpField("ipPostal",d.postal); setIpField("ipIsp",d.isp); setIpField("ipTz",d.tz);
+  setIpField("ipCurrency",d.currency);
+  $("ipLatLon").textContent=(d.lat!==undefined&&d.lat!==null&&d.lon!==undefined&&d.lon!==null)?(d.lat+", "+d.lon):"Not available";
+}
+function loadIp(force){
+  if(ipLoaded&&!force) return;
+  ipLoaded=true;
+  $("ipOut").textContent="Looking up…";
+  $("ipStatus").textContent="Asking a public IP service…";
+  ["ipCity","ipRegion","ipCountry","ipPostal","ipIsp","ipTz","ipLatLon","ipCurrency"].forEach(function(id){ $(id).textContent="…"; });
+  fetchJson("https://ipapi.co/json/").then(function(d){
+    if(!d||!d.ip) throw new Error("empty");
+    showIp({ip:d.ip,city:d.city,region:d.region,country:d.country_name,postal:d.postal,isp:d.org,tz:d.timezone,lat:d.latitude,lon:d.longitude,currency:d.currency});
+  }).catch(function(){
+    return fetchJson("https://ipwho.is/").then(function(d){
+      if(!d||d.success===false||!d.ip) throw new Error("empty");
+      showIp({ip:d.ip,city:d.city,region:d.region,country:d.country,postal:d.postal,
+        isp:(d.connection&&(d.connection.isp||d.connection.org))||"",
+        tz:(d.timezone&&d.timezone.id)||"",lat:d.latitude,lon:d.longitude,
+        currency:(d.currency&&d.currency.code)||""});
+    });
+  }).catch(function(){
+    return fetchJson("https://api.ipify.org?format=json").then(function(d){
+      if(!d||!d.ip) throw new Error("empty");
+      showIp({ip:d.ip});
+      $("ipStatus").textContent="Only the IP address could be looked up — location details were unavailable.";
+    });
+  }).catch(function(){
+    ipLoaded=false;
+    $("ipOut").textContent="Couldn't look up your IP";
+    $("ipStatus").textContent="The IP services didn't answer. Check your connection and tap Refresh lookup.";
+    ["ipCity","ipRegion","ipCountry","ipPostal","ipIsp","ipTz","ipLatLon","ipCurrency"].forEach(function(id){ $(id).textContent="—"; });
+  });
+}
+$("ipRefresh").addEventListener("click",function(){ loadIp(true); });
+$("ipCopy").addEventListener("click",function(){ copyText(ipCurrent,"IP address copied ✓"); });
+
+/* ---------- Device & browser info ---------- */
+function parseBrowser(ua){
+  var m;
+  if(/Edg\//.test(ua)){ m=ua.match(/Edg\/([\d.]+)/); return "Microsoft Edge"+(m?" "+m[1]:""); }
+  if(/OPR\//.test(ua)){ m=ua.match(/OPR\/([\d.]+)/); return "Opera"+(m?" "+m[1]:""); }
+  if(/SamsungBrowser\//.test(ua)){ m=ua.match(/SamsungBrowser\/([\d.]+)/); return "Samsung Internet"+(m?" "+m[1]:""); }
+  if(/YaBrowser\//.test(ua)){ m=ua.match(/YaBrowser\/([\d.]+)/); return "Yandex Browser"+(m?" "+m[1]:""); }
+  if(/Firefox\//.test(ua)){ m=ua.match(/Firefox\/([\d.]+)/); return "Firefox"+(m?" "+m[1]:""); }
+  if(/CriOS\//.test(ua)){ m=ua.match(/CriOS\/([\d.]+)/); return "Chrome for iOS"+(m?" "+m[1]:""); }
+  if(/FxiOS\//.test(ua)){ m=ua.match(/FxiOS\/([\d.]+)/); return "Firefox for iOS"+(m?" "+m[1]:""); }
+  if(/Chrome\//.test(ua)){ m=ua.match(/Chrome\/([\d.]+)/); return "Google Chrome"+(m?" "+m[1]:""); }
+  if(/Safari\//.test(ua)){ m=ua.match(/Version\/([\d.]+)/); return "Safari"+(m?" "+m[1]:""); }
+  return "Unknown browser";
+}
+function parseOS(ua){
+  var m=ua.match(/Windows NT ([\d.]+)/); if(m) return m[1]==="10.0"?"Windows 10 / 11":"Windows (NT "+m[1]+")";
+  m=ua.match(/Android ([\d.]+)/); if(m) return "Android "+m[1];
+  if(/Android/.test(ua)) return "Android";
+  if(/iPhone|iPad|iPod/.test(ua)){ m=ua.match(/OS ([\d_]+)/); return "iOS"+(m?" "+m[1].replace(/_/g,"."):""); }
+  m=ua.match(/Mac OS X ([\d_]+)/); if(m) return "macOS "+m[1].replace(/_/g,".");
+  if(/CrOS/.test(ua)) return "ChromeOS";
+  if(/Linux/.test(ua)) return "Linux";
+  return "Unknown";
+}
+function deviceType(ua){
+  if(/iPad|Tablet|PlayBook|Silk/i.test(ua)) return "Tablet";
+  if(/Mobi|iPhone|iPod|Android.*Mobile|Windows Phone/i.test(ua)) return "Mobile phone";
+  return "Desktop / laptop";
+}
+function renderDeviceInfo(){
+  var ua=navigator.userAgent||"";
+  $("diBrowser").textContent=parseBrowser(ua);
+  $("diOS").textContent=parseOS(ua);
+  $("diDevice").textContent=deviceType(ua);
+  $("diModel").textContent="Not shared by this browser";
+  $("diScreen").textContent=window.screen.width+" × "+window.screen.height+" px";
+  $("diWindow").textContent=window.innerWidth+" × "+window.innerHeight+" px";
+  $("diPixelRatio").textContent=window.devicePixelRatio||1;
+  var tz=""; try{ tz=Intl.DateTimeFormat().resolvedOptions().timeZone||""; }catch(e){}
+  $("diTz").textContent=tz||"Not available";
+  $("diTime").textContent=new Date().toLocaleString("en-IN",{dateStyle:"medium",timeStyle:"medium"});
+  $("diLang").textContent=navigator.language||"Not available";
+  $("diLangs").textContent=(navigator.languages&&navigator.languages.length)?navigator.languages.join(", "):(navigator.language||"Not available");
+  $("diOnline").textContent=navigator.onLine?"Online":"Offline";
+  $("diTouch").textContent=(navigator.maxTouchPoints&&navigator.maxTouchPoints>0)?("Yes ("+navigator.maxTouchPoints+" touch points)"):"No";
+  $("diCookies").textContent=navigator.cookieEnabled?"Yes":"No";
+  $("diCores").textContent=navigator.hardwareConcurrency||"Not available";
+  $("diMemory").textContent=navigator.deviceMemory?("~"+navigator.deviceMemory+" GB"):"Not shared by this browser";
+  $("diUA").value=ua;
+  if(navigator.userAgentData&&navigator.userAgentData.getHighEntropyValues){
+    navigator.userAgentData.getHighEntropyValues(["model","platform","platformVersion"]).then(function(d){
+      if(d.model) $("diModel").textContent=d.model;
+      if(d.platform) $("diOS").textContent=d.platform+(d.platformVersion?" "+d.platformVersion:"")+" ("+parseOS(ua)+")";
+    }).catch(function(){});
+  }
+}
+setInterval(function(){
+  if($("panel-deviceinfo").classList.contains("open")) $("diTime").textContent=new Date().toLocaleString("en-IN",{dateStyle:"medium",timeStyle:"medium"});
+},1000);
+window.addEventListener("resize",function(){
+  if($("panel-deviceinfo").classList.contains("open")){ $("diWindow").textContent=window.innerWidth+" × "+window.innerHeight+" px"; $("diScreen").textContent=window.screen.width+" × "+window.screen.height+" px"; }
+});
+$("diRefresh").addEventListener("click",renderDeviceInfo);
+$("diCopy").addEventListener("click",function(){
+  renderDeviceInfo();
+  var lines=[
+    "Browser: "+$("diBrowser").textContent,
+    "Operating system: "+$("diOS").textContent,
+    "Device type: "+$("diDevice").textContent,
+    "Device model: "+$("diModel").textContent,
+    "Screen size: "+$("diScreen").textContent,
+    "Window size: "+$("diWindow").textContent,
+    "Pixel ratio: "+$("diPixelRatio").textContent,
+    "Timezone: "+$("diTz").textContent,
+    "Local time: "+$("diTime").textContent,
+    "Language: "+$("diLang").textContent,
+    "Online: "+$("diOnline").textContent,
+    "User agent: "+$("diUA").value
+  ];
+  copyText(lines.join("\n"),"Details copied ✓");
 });
 </script>
 </body>
