@@ -1,0 +1,630 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>Tools Hub — Converters, Calculators & Daily Tools</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0f172a; --bg2:#0b1220; --surface:#1e293b; --surface2:#1a2436; --surface3:#243044;
+  --border:#334155; --border2:#2a3a52;
+  --text:#f8fafc; --muted:#94a3b8; --muted2:#cbd5e1;
+  --accent:#8b5cf6; --accent-strong:#7c3aed; --accent-soft:#a78bfa;
+  --green:#34d399; --amber:#fbbf24; --pink:#f472b6; --cyan:#22d3ee; --orange:#fb923c; --blue:#60a5fa;
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Manrope",system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--accent-soft)}
+button,input,select,textarea{font:inherit}
+button,[role="button"],select,input:not([type="checkbox"]):not([type="range"]){min-height:44px}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 16px 56px}
+.hero{padding:28px 0 8px}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:#1e293b;border:1px solid var(--border);color:var(--accent-soft);font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:7px 12px;border-radius:999px}
+.hero-badge i{width:7px;height:7px;background:var(--green);border-radius:50%;display:block}
+.hero h1{font-size:clamp(32px,6vw,52px);line-height:1.02;letter-spacing:-.03em;margin:16px 0 12px;font-weight:800;max-width:700px}
+.hero h1 span{color:var(--accent-soft)}
+.hero p{color:var(--muted);font-size:17px;max-width:620px;margin:0}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.stat{background:var(--surface);border:1px solid var(--border2);border-radius:12px;padding:10px 14px}
+.stat b{font-family:"JetBrains Mono",monospace;font-size:18px}
+.stat span{display:block;font-size:12px;color:var(--muted);font-weight:600;letter-spacing:.02em;text-transform:uppercase}
+/* search + filters */
+.toolbar{position:sticky;top:0;z-index:20;background:rgba(15,23,42,.92);backdrop-filter:blur(10px);padding:14px 0 10px;margin-top:18px}
+.search{position:relative}
+.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);opacity:.6}
+.search input{width:100%;background:var(--surface);border:1.5px solid var(--border);border-radius:14px;color:var(--text);padding:13px 14px 13px 44px;font-size:16px;outline:none}
+.search input:focus{border-color:var(--accent)}
+.search input::placeholder{color:#64748b}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.pill{border:1px solid var(--border);background:var(--surface2);color:var(--muted2);padding:9px 16px;border-radius:999px;font-weight:700;font-size:14px;cursor:pointer;min-height:40px}
+.pill.active{background:var(--accent-strong);border-color:var(--accent-strong);color:#fff}
+.section-label{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:26px 0 12px}
+/* grid */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:440px){.grid{grid-template-columns:1fr 1fr;gap:10px}}
+.card{background:var(--surface);border:1px solid var(--border2);border-radius:var(--radius);padding:18px 16px;text-align:left;cursor:pointer;color:var(--text);width:100%;transition:border-color .15s, transform .15s}
+.card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.card .icon{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;margin-bottom:12px}
+.card h3{margin:0 0 4px;font-size:16px;line-height:1.25}
+.card p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.45}
+.card .tag{display:inline-block;margin-top:10px;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:4px 8px;border-radius:999px;background:#0f172a;border:1px solid var(--border);color:var(--muted2)}
+.empty{display:none;text-align:center;padding:36px 16px;color:var(--muted);border:1px dashed var(--border);border-radius:16px}
+/* tool panels */
+.panel{display:none;background:var(--surface);border:1px solid var(--border2);border-radius:20px;padding:22px;margin-top:8px}
+.panel.open{display:block}
+.backbtn{display:inline-flex;align-items:center;gap:8px;background:#0f172a;border:1px solid var(--border);color:var(--text);border-radius:999px;padding:9px 16px;font-weight:700;cursor:pointer;margin-bottom:18px;min-height:42px}
+.panel h2{margin:0 0 6px;font-size:26px;letter-spacing:-.02em}
+.panel .sub{color:var(--muted);margin:0 0 20px}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:13px;font-weight:700;color:var(--muted2);margin-bottom:7px;letter-spacing:.01em}
+.field input,.field select,.field textarea{width:100%;background:#0f172a;border:1.5px solid var(--border);border-radius:12px;color:var(--text);padding:12px 14px;font-size:16px;outline:none}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--accent)}
+.field textarea{min-height:130px;resize:vertical}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+@media(max-width:560px){.row2,.row3{grid-template-columns:1fr}}
+.btn{background:var(--accent-strong);color:#fff;border:none;border-radius:12px;padding:12px 20px;font-weight:800;cursor:pointer;width:100%}
+.btn:active{transform:scale(.99)}
+.btn.secondary{background:#0f172a;border:1.5px solid var(--border);color:var(--text)}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap}.btn-row .btn{flex:1;min-width:140px}
+.result{background:#0f172a;border:1px solid var(--border);border-radius:14px;padding:16px;margin-top:16px}
+.result .big{font-family:"JetBrains Mono",monospace;font-size:clamp(22px,4vw,30px);font-weight:700;line-height:1.2;word-break:break-word}
+.result .lbl{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.result-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+@media(max-width:480px){.result-grid{grid-template-columns:1fr}}
+.mini{background:var(--surface2);border:1px solid var(--border2);border-radius:12px;padding:12px}
+.mini b{display:block;font-family:"JetBrains Mono",monospace;font-size:17px}
+.mini span{font-size:12px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.all-list{margin-top:14px;max-height:300px;overflow:auto;border:1px solid var(--border2);border-radius:12px}
+.all-list div{display:flex;justify-content:space-between;gap:12px;padding:10px 14px;border-bottom:1px solid #1e293b;font-size:14px}
+.all-list div:last-child{border-bottom:none}
+.all-list b{font-family:"JetBrains Mono",monospace;text-align:right}
+.swap-wrap{display:flex;justify-content:center;margin:-2px 0 10px}
+.swap-btn{width:44px;height:44px;border-radius:50%;background:var(--accent-strong);border:none;color:#fff;cursor:pointer;display:grid;place-items:center;font-size:18px}
+/* calculator */
+.calc-display{background:#0b1220;border:1px solid var(--border);border-radius:14px;padding:16px;text-align:right;min-height:92px;margin-bottom:12px}
+.calc-display .expr{color:var(--muted);font-size:14px;min-height:20px;word-break:break-all}
+.calc-display .val{font-family:"JetBrains Mono",monospace;font-size:34px;font-weight:700;word-break:break-all}
+.calc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.calc-grid button{min-height:56px;border-radius:12px;border:1px solid var(--border2);background:var(--surface2);color:var(--text);font-size:18px;font-weight:700;cursor:pointer}
+.calc-grid button.op{background:#2e1065;color:#ddd6fe;border-color:#4c1d95}
+.calc-grid button.eq{background:var(--accent-strong);color:#fff}
+.calc-grid button.util{background:#0f172a;color:var(--muted2)}
+/* check rows */
+.checkrow{display:flex;align-items:center;gap:10px;padding:10px 0;cursor:pointer;min-height:44px}
+.checkrow input{width:20px;height:20px;accent-color:var(--accent-strong)}
+input[type="range"]{width:100%;accent-color:var(--accent-strong);min-height:36px}
+.strength{height:8px;background:#0f172a;border-radius:999px;overflow:hidden;margin-top:10px}
+.strength i{display:block;height:100%;width:0;background:var(--amber);transition:width .2s}
+.bar{height:10px;background:#0f172a;border-radius:999px;overflow:hidden;display:flex;margin-top:12px}
+.bar i{display:block;height:100%}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(80px);background:#fff;color:#0f172a;font-weight:800;padding:12px 18px;border-radius:999px;z-index:50;transition:transform .25s;box-shadow:0 10px 30px rgba(0,0,0,.4);font-size:14px}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.howto{margin-top:28px;background:var(--surface);border:1px solid var(--border2);border-radius:18px;padding:20px}
+.howto h3{margin:0 0 8px}
+.howto p,.howto li{color:var(--muted);font-size:15px}
+.howto ol{padding-left:20px;margin:8px 0}
+footer{margin-top:28px;color:#64748b;font-size:13px;text-align:center;line-height:1.6}
+.hidden{display:none !important}
+.kbd-note{font-size:13px;color:var(--muted);margin-top:10px}
+</style>
+</head>
+<body>
+<div class="wrap" id="top">
+
+  <!-- HOME -->
+  <div id="homeView">
+    <div class="hero">
+      <span class="hero-badge"><i></i> OOPS ZONE Tools</span>
+      <h1>Converters, calculators &amp; handy tools — <span>all in one place.</span></h1>
+      <p>Free tools that work right here in your browser. Convert any unit, work out loans, BMI, age, discounts and more — no sign-up, nothing to install.</p>
+      <div class="stats">
+        <div class="stat"><b>13</b><span>Tools</span></div>
+        <div class="stat"><b>11</b><span>Converter categories</span></div>
+        <div class="stat"><b>110+</b><span>Units covered</span></div>
+        <div class="stat"><b>Instant</b><span>Results as you type</span></div>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <div class="search">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        <input id="searchInput" type="search" placeholder="Search tools — try “EMI”, “BMI”, “password”…" aria-label="Search tools">
+      </div>
+      <div class="filters" id="filters">
+        <button class="pill active" data-filter="all">All tools</button>
+        <button class="pill" data-filter="converter">Converters</button>
+        <button class="pill" data-filter="calculator">Calculators</button>
+        <button class="pill" data-filter="daily">Daily tools</button>
+      </div>
+    </div>
+
+    <p class="section-label">Tap a tool to open it</p>
+    <div class="grid" id="toolGrid"></div>
+    <div class="empty" id="emptyState">No tool matches your search. Try “age”, “loan” or “convert”.</div>
+
+    <div class="howto">
+      <h3>Using these tools on your blog</h3>
+      <p>Every tool on this page runs fully inside the page — visitors get answers instantly without leaving your blog. Popular picks for blog readers:</p>
+      <ol>
+        <li><b style="color:#e2e8f0">Unit Converter</b> — for school, cooking, travel and DIY posts.</li>
+        <li><b style="color:#e2e8f0">EMI &amp; Percentage Calculators</b> — for money and exam posts.</li>
+        <li><b style="color:#e2e8f0">Word Counter</b> — for students and writers checking essays.</li>
+      </ol>
+    </div>
+    <footer>OOPS ZONE Tools Hub • All calculations happen in your browser — your numbers are never sent anywhere.</footer>
+  </div>
+
+  <!-- ============ UNIT CONVERTER ============ -->
+  <section class="panel" id="panel-converter">
+    <button class="backbtn" data-back>← All tools</button>
+    <h2>Unit Converter</h2>
+    <p class="sub">11 categories, 110+ units. Converts instantly as you type — plus every unit at once below.</p>
+    <div class="field"><label>Category</label><select id="ucCat"></select></div>
+    <div class="field"><label>Value</label><input id="ucVal" type="number" inputmode="decimal" value="1" placeholder="Enter value"></div>
+    <div class="row2">
+      <div class="field"><label>From</label><select id="ucFrom"></select></div>
+      <div class="field"><label>To</label><select id="ucTo"></select></div>
+    </div>
+    <div class="swap-wrap"><button class="swap-btn" id="ucSwap" aria-label="Swap units">⇅</button></div>
+    <div class="result"><div class="lbl">Result</div><div class="big" id="ucResult">—</div><div class="kbd-note" id="ucFormula"></div>
+      <div class="btn-row" style="margin-top:12px"><button class="btn secondary" id="ucCopy">Copy result</button></div>
+    </div>
+    <p class="section-label">Same value in every unit</p>
+    <div class="all-list" id="ucAll"></div>
+  </section>
+
+  <!-- ============ BASIC CALCULATOR ============ -->
+  <section class="panel" id="panel-calculator">
+    <button class="backbtn" data-back>← All tools</button>
+    <h2>Calculator</h2>
+    <p class="sub">Quick everyday maths. Tap the keys or use the buttons below.</p>
+    <div class="calc-display"><div class="expr" id="calcExpr"></div><div class="val" id="calcVal">0</div></div>
+    <div class="calc-grid" id="calcGrid">
+      <button class="util" data-k="C">C</button><button class="util" data-k="back">⌫</button><button class="op" data-k="%">%</button><button class="op" data-k="/">÷</button>
+      <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button><button class="op" data-k="*">×</button>
+      <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button><button class="op" data-k="-">−</button>
+      <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button><button class="op" data-k="+">+</button>
+      <button data-k="0" style="grid-column:span 2">0</button><button data-k=".">.</button><button class="eq" data-k="=">=</button>
+    </div>
+  </section>
+
+  <!-- ============ PERCENTAGE ============ -->
+  <section class="panel" id="panel-percentage">
+    <button class="backbtn" data-back>← All tools</button>
+    <h2>Percentage Calculator</h2>
+    <p class="sub">Three everyday percentage questions, answered instantly.</p>
+    <div class="field"><label>What is ___ % of ___?</label></div>
+    <div class="row2"><div class="field"><input id="pc1a" type="number" placeholder="Percent, e.g. 20"><label>% percent</label></div><div class="field"><input id="pc1b" type="number" placeholder="Of, e.g. 500"><label>of number</label></div></div>
+    <div class="result"><div class="lbl">Answer</div><div class="big" id="pc1Out">—</div></div>
+    <div style="height:18px"></div>
+    <div class="field"><label>___ is what % of ___?</label></div>
+    <div class="row2"><div class="field"><input id="pc2a" type="number" placeholder="Part, e.g. 45"></div><div class="field"><input id="pc2b" type="number" placeholder="Whole, e.g. 180"></div></div>
+    <div class="result"><div class="lbl">Answer</div><div class="big" id="pc2Out">—</div></div>
+    <div style="height:18px"></div>
+    <div class="field"><label>Percentage change from ___ to ___</label></div>
+    <div class="row2"><div class="field"><input id="pc3a" type="number" placeholder="From"></div><div class="field"><input id="pc3b" type="number" placeholder="To"></div></div>
+    <div class="result"><div class="lbl">Change</div><div class="big" id="pc3Out">—</div></div>
+  </section>
+
+  <!-- ============ BMI ============ -->
+  <section class="panel" id="panel-bmi">
+    <button class="backbtn" data-back>← All tools</button>
+    <h2>BMI Calculator</h2>
+    <p class="sub">Body Mass Index for adults. A general guide — not medical advice.</p>
+    <div class="row2">
+      <div class="field"><label>Height (cm)</label><input id="bmiH" type="number" inputmode="decimal" placeholder="e.g. 170"></div>
+      <div class="field"><label>Weight (kg)</label><input id="bmiW" type="number" inputmode="decimal" placeholder="e.g. 65"></div>
+    </div>
+    <div class="result"><div class="lbl">Your BMI</div><div class="big" id="bmiOut">—</div><div id="bmiCat" style="margin-top:6px;font-weight:700"></div>
+      <div class="bar"><i id="bmiBar" style="background:var(--green);width:0%"></i></div>
+      <div class="result-grid">
+        <div class="mini"><span>Underweight</span><b>Below 18.5</b></div>
+        <div class="mini"><span>Healthy</span><b>18.5 – 24.9</b></div>
+        <div class="mini"><span>Overweight</span><b>25 – 29.9</b></div>
+        <div class="mini"><span>Obese</span><b>30 &amp; above</b></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ AGE ============ -->
+  <section class="panel" id="panel-age">
+    <button class="backbtn" data-back>← All tools</button>
+    <h2>Age Calculator</h2>
+    <p class="sub">Exact age in years, months and days — plus total days lived and your next birthday.</p>
+    <div class="row2">
+      <div class="field"><label>Date of birth</label><input id="ageDob" type="date"></div>
+      <div class="field"><label>Age on date</label><input id="ageOn" type="date"></div>
+    </div>
+    <div class="result"><div class="lbl">Age</div><div class="big" id="ageOut">Pick your date of birth</div>
+      <div class="result-grid">
+        <div class="mini"><span>Total days</span><b id="ageDays">—</b></div>
+        <div class="mini"><span>Total weeks</span><b id="ageWeeks">—</b></div>
+        <div class="mini"><span>Day you were born</span><b id="ageDow">—</b></div>
+        <div class="mini"><span>Next birthday in</span><b id="ageNext">—</b></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ EMI ============ -->
+  <section class="panel" id="panel-emi">
+    <button class="backbtn" data-back>← All tools</button>
+    <h2>EMI / Loan Calculator</h2>
+    <p class="sub">Monthly payment for a home, car or personal loan.</p>
+    <div class="field"><label>Loan amount (₹)</label><input id="emiP" type="number" value="500000"></div>
+    <div class="row2">
+      <div class="field"><label>Interest rate (% per year)</label><input id="emiR" type="number" step="0.1" value="9"></div>
+      <div class="field"><label>Tenure (years)</label><input id="emiY" type="number" value="5"></div>
+    </div>
+    <div class="result"><div class="lbl">Monthly EMI</div><div class="big" id="emiOut">—</div>
+      <div class="bar"><i id="emiBarP" style="background:var(--accent)"></i><i id="emiBarI" style="background:var(--amber)"></i></div>
+      <div class="result-grid">
+        <div class="mini"><span>Principal</span><b id="emiPrin">—</b></div>
+        <div class="mini"><span>Total interest</span><b id="emiInt">—</b></div>
+        <div class="mini"><span>Total payment</span><b id="emiTot">—</b></div>
+        <div class="mini"><span>Months</span><b id="emiMonths">—</b></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DISCOUNT + GST ============ -->
+  <section class="panel" id="panel-discount">
+    <button class="backbtn" data-back>← All tools</button>
+    <h2>Discount &amp; GST Calculator</h2>
+    <p class="sub">Sale prices, savings, and GST add / remove.</p>
+    <div class="row2">
+      <div class="field"><label>Original price (₹)</label><input id="discP" type="number" placeholder="e.g. 1999"></div>
+      <div class="field"><label>Discount (%)</label><input id="discD" type="number" placeholder="e.g. 30"></div>
+    </div>
+    <div class="result"><div class="lbl">You pay</div><div class="big" id="discOut">—</div>
+      <div class="result-grid"><div class="mini"><span>You save</span><b id="discSave">—</b></div><div class="mini"><span>Discount amount</span><b id="discAmt">—</b></div></div>
+    </div>
+    <div style="height:20px"></div>
+    <div class="row2">
+      <div class="field"><label>Amount (₹)</label><input id="gstAmt" type="number" placeholder="e.g. 1000"></div>
+      <div class="field"><label>GST rate (%)</label><select id="gstRate"><option>5</option><option>12</option><option selected>18</option><option>28</option></select></div>
+    </div>
+    <div class="result-grid">
+      <div class="mini"><span>Price + GST</span><b id="gstAdd">—</b></div>
+      <div class="mini"><span>GST inside this price</span><b id="gstIn">—</b></div>
+    </div>
+  </section>
+
+  <!-- ============ TIP / SPLIT ============ -->
+  <section class="panel" id="panel-tip">
+    <button class="backbtn" data-back>← All tools</button>
+    <h2>Tip &amp; Bill Split Calculator</h2>
+    <p class="sub">Work out the tip and split the bill fairly.</p>
+    <div class="field"><label>Bill amount (₹)</label><input id="tipBill" type="number" placeholder="e.g. 1200"></div>
+    <div class="row2">
+      <div class="field"><label>Tip (%)</label><input id="tipPct" type="number" value="10"></div>
+      <div class="field"><label>Split between (people)</label><input id="tipPeople" type="number" value="2" min="1"></div>
+    </div>
+    <div class="result"><div class="lbl">Each person pays</div><div class="big" id="tipOut">—</div>
+      <div class="result-grid"><div class="mini"><span>Tip amount</span><b id="tipAmt">—</b></div><div class="mini"><span>Total with tip</span><b id="tipTot">—</b></div></div>
+    </div>
+  </section>
+
+  <!-- ============ COMPOUND INTEREST ============ -->
+  <section class="panel" id="panel-interest">
+    <button class="backbtn" data-back>← All tools</button>
+    <h2>Compound Interest / FD Calculator</h2>
+    <p class="sub">See how savings grow with interest on interest.</p>
+    <div class="row2">
+      <div class="field"><label>Principal (₹)</label><input id="ciP" type="number" value="100000"></div>
+      <div class="field"><label>Rate (% per year)</label><input id="ciR" type="number" step="0.1" value="7"></div>
+    </div>
+    <div class="row2">
+      <div class="field"><label>Years</label><input id="ciY" type="number" value="5"></div>
+      <div class="field"><label>Compounded</label><select id="ciN"><option value="1">Yearly</option><option value="4">Quarterly</option><option value="12" selected>Monthly</option></select></div>
+    </div>
+    <div class="result"><div class="lbl">Maturity value</div><div class="big" id="ciOut">—</div>
+      <div class="result-grid"><div class="mini"><span>Interest earned</span><b id="ciInt">—</b></div><div class="mini"><span>Simple interest would give</span><b id="ciSimple">—</b></div></div>
+    </div>
+  </section>
+
+  <!-- ============ DATE DIFFERENCE ============ -->
+  <section class="panel" id="panel-datediff">
+    <button class="backbtn" data-back>← All tools</button>
+    <h2>Date Difference Calculator</h2>
+    <p class="sub">Days between two dates — for deadlines, trips and countdowns.</p>
+    <div class="row2">
+      <div class="field"><label>Start date</label><input id="ddA" type="date"></div>
+      <div class="field"><label>End date</label><input id="ddB" type="date"></div>
+    </div>
+    <div class="result"><div class="lbl">Difference</div><div class="big" id="ddOut">Pick two dates</div>
+      <div class="result-grid">
+        <div class="mini"><span>Total days</span><b id="ddDays">—</b></div>
+        <div class="mini"><span>Weeks + days</span><b id="ddWeeks">—</b></div>
+        <div class="mini"><span>Weekdays only</span><b id="ddWork">—</b></div>
+        <div class="mini"><span>Months (approx)</span><b id="ddMonths">—</b></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WORD COUNTER ============ -->
+  <section class="panel" id="panel-words">
+    <button class="backbtn" data-back>← All tools</button>
+    <h2>Word Counter</h2>
+    <p class="sub">For essays, blog posts and assignments. Counts as you type or paste.</p>
+    <div class="field"><textarea id="wcText" placeholder="Type or paste your text here…"></textarea></div>
+    <div class="result-grid">
+      <div class="mini"><span>Words</span><b id="wcWords">0</b></div>
+      <div class="mini"><span>Characters</span><b id="wcChars">0</b></div>
+      <div class="mini"><span>Characters (no spaces)</span><b id="wcNoSpace">0</b></div>
+      <div class="mini"><span>Sentences</span><b id="wcSent">0</b></div>
+      <div class="mini"><span>Paragraphs</span><b id="wcPara">0</b></div>
+      <div class="mini"><span>Reading time</span><b id="wcRead">0 min</b></div>
+    </div>
+    <div class="btn-row" style="margin-top:14px"><button class="btn secondary" id="wcClear">Clear text</button><button class="btn" id="wcCopy">Copy text</button></div>
+  </section>
+
+  <!-- ============ PASSWORD ============ -->
+  <section class="panel" id="panel-password">
+    <button class="backbtn" data-back>← All tools</button>
+    <h2>Password Generator</h2>
+    <p class="sub">Strong random passwords, made on your device — never sent anywhere.</p>
+    <div class="result"><div class="lbl">Your password</div><div class="big" id="pwOut" style="font-size:20px">Tap Generate</div><div class="strength"><i id="pwBar"></i></div><div class="kbd-note" id="pwNote"></div></div>
+    <div class="field" style="margin-top:16px"><label>Length: <span id="pwLenLabel">16</span> characters</label><input id="pwLen" type="range" min="6" max="40" value="16"></div>
+    <label class="checkrow"><input type="checkbox" id="pwUpper" checked> Uppercase (A–Z)</label>
+    <label class="checkrow"><input type="checkbox" id="pwLower" checked> Lowercase (a–z)</label>
+    <label class="checkrow"><input type="checkbox" id="pwNums" checked> Numbers (0–9)</label>
+    <label class="checkrow"><input type="checkbox" id="pwSyms" checked> Symbols (!@#$…)</label>
+    <div class="btn-row"><button class="btn" id="pwGen">Generate password</button><button class="btn secondary" id="pwCopy">Copy</button></div>
+  </section>
+
+  <!-- ============ RANDOM NUMBER ============ -->
+  <section class="panel" id="panel-random">
+    <button class="backbtn" data-back>← All tools</button>
+    <h2>Random Number Generator</h2>
+    <p class="sub">For lucky draws, games and picking fairly.</p>
+    <div class="row3">
+      <div class="field"><label>Minimum</label><input id="rnMin" type="number" value="1"></div>
+      <div class="field"><label>Maximum</label><input id="rnMax" type="number" value="100"></div>
+      <div class="field"><label>How many</label><input id="rnCount" type="number" value="1" min="1" max="50"></div>
+    </div>
+    <button class="btn" id="rnGen">Generate</button>
+    <div class="result"><div class="lbl">Result</div><div class="big" id="rnOut">—</div></div>
+  </section>
+
+</div>
+<div class="toast" id="toast">Copied ✓</div>
+
+<script>
+var $ = function(id){ return document.getElementById(id); };
+function fmt(n, d){ if(!isFinite(n)) return "—"; var v = Number(n.toFixed(d===undefined?4:d)); return v.toLocaleString("en-IN",{maximumFractionDigits:d===undefined?4:d}); }
+function money(n){ if(!isFinite(n)) return "—"; return "₹" + Math.round(n).toLocaleString("en-IN"); }
+function toast(msg){ var t=$("toast"); t.textContent=msg||"Copied ✓"; t.classList.add("show"); setTimeout(function(){t.classList.remove("show");},1600); }
+function copyText(txt, msg){ if(!txt) return; if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(function(){toast(msg);},function(){toast("Copy failed — select the text manually");}); } else { toast("Copy not available here"); } }
+
+/* ---------- Tool catalogue ---------- */
+var TOOLS = [
+ {id:"converter", cat:"converter", name:"Unit Converter", desc:"Length, weight, temperature, volume, speed, data & more — 110+ units.", tag:"Converter", color:"#2e1065", fg:"#c4b5fd", icon:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#c4b5fd" stroke-width="2"><path d="M8 3L4 7l4 4M4 7h16M16 21l4-4-4-4M20 17H4"/></svg>'},
+ {id:"calculator", cat:"calculator", name:"Calculator", desc:"Fast everyday calculator for sums, bills and homework.", tag:"Calculator", color:"#172554", fg:"#93c5fd", icon:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#93c5fd" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h.01M12 19h.01M16 19h.01"/></svg>'},
+ {id:"percentage", cat:"calculator", name:"Percentage Calculator", desc:"Marks, discounts, growth — every percentage question solved.", tag:"Calculator", color:"#3b0764", fg:"#d8b4fe", icon:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#d8b4fe" stroke-width="2"><path d="M19 5L5 19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>'},
+ {id:"emi", cat:"calculator", name:"EMI / Loan Calculator", desc:"Monthly EMI, total interest and total payment for any loan.", tag:"Calculator", color:"#052e16", fg:"#6ee7b7", icon:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#6ee7b7" stroke-width="2"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg>'},
+ {id:"interest", cat:"calculator", name:"Compound Interest / FD", desc:"See how savings and fixed deposits grow over time.", tag:"Calculator", color:"#422006", fg:"#fcd34d", icon:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fcd34d" stroke-width="2"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>'},
+ {id:"discount", cat:"calculator", name:"Discount & GST", desc:"Sale price, savings, and GST add / remove in seconds.", tag:"Calculator", color:"#500724", fg:"#f9a8d4", icon:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f9a8d4" stroke-width="2"><path d="M12 2H2v10l9.3 9.3a1 1 0 001.4 0l8.6-8.6a1 1 0 000-1.4z"/><circle cx="7" cy="7" r="1.5"/></svg>'},
+ {id:"bmi", cat:"calculator", name:"BMI Calculator", desc:"Check your Body Mass Index from height and weight.", tag:"Calculator", color:"#083344", fg:"#67e8f9", icon:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#67e8f9" stroke-width="2"><path d="M12 3v3M8 21h8M12 6a5 5 0 015 5c0 4-2 6-5 10-3-4-5-6-5-10a5 5 0 015-5z"/></svg>'},
+ {id:"age", cat:"daily", name:"Age Calculator", desc:"Exact age, total days lived, and days to your next birthday.", tag:"Daily tool", color:"#1e1b4b", fg:"#a5b4fc", icon:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#a5b4fc" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>'},
+ {id:"datediff", cat:"daily", name:"Date Difference", desc:"Days, weeks and weekdays between any two dates.", tag:"Daily tool", color:"#082f49", fg:"#7dd3fc", icon:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7dd3fc" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>'},
+ {id:"tip", cat:"daily", name:"Tip & Bill Split", desc:"Tip amount and fair per-person share at restaurants.", tag:"Daily tool", color:"#431407", fg:"#fdba74", icon:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fdba74" stroke-width="2"><path d="M4 2v20M4 2h13a3 3 0 010 6H4M4 8h10a3 3 0 010 6H4"/></svg>'},
+ {id:"words", cat:"daily", name:"Word Counter", desc:"Words, characters, sentences and reading time for any text.", tag:"Daily tool", color:"#052e2b", fg:"#5eead4", icon:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5eead4" stroke-width="2"><path d="M4 7V5h16v2M12 5v14M9 19h6"/></svg>'},
+ {id:"password", cat:"daily", name:"Password Generator", desc:"Strong random passwords, generated safely on your device.", tag:"Daily tool", color:"#3f3f46", fg:"#e4e4e7", icon:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e4e4e7" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>'},
+ {id:"random", cat:"daily", name:"Random Number", desc:"Fair random numbers for draws, games and lucky picks.", tag:"Daily tool", color:"#4a044e", fg:"#f0abfc", icon:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f0abfc" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.4" fill="#f0abfc"/><circle cx="15.5" cy="15.5" r="1.4" fill="#f0abfc"/><circle cx="15.5" cy="8.5" r="1.4" fill="#f0abfc"/><circle cx="8.5" cy="15.5" r="1.4" fill="#f0abfc"/></svg>'}
+];
+var grid = $("toolGrid");
+TOOLS.forEach(function(t){
+  var b=document.createElement("button"); b.className="card"; b.dataset.cat=t.cat; b.dataset.name=(t.name+" "+t.desc).toLowerCase();
+  b.innerHTML='<div class="icon" style="background:'+t.color+'">'+t.icon+'</div><h3>'+t.name+'</h3><p>'+t.desc+'</p><span class="tag">'+t.tag+'</span>';
+  b.addEventListener("click",function(){ openTool(t.id); });
+  grid.appendChild(b);
+});
+function applyFilter(){
+  var q=$("searchInput").value.trim().toLowerCase();
+  var f=document.querySelector(".pill.active").dataset.filter;
+  var visible=0;
+  Array.prototype.forEach.call(grid.children,function(card){
+    var ok=(f==="all"||card.dataset.cat===f) && (!q||card.dataset.name.indexOf(q)>-1);
+    card.classList.toggle("hidden",!ok); if(ok)visible++;
+  });
+  $("emptyState").style.display=visible?"none":"block";
+}
+$("searchInput").addEventListener("input",applyFilter);
+$("filters").addEventListener("click",function(e){ if(e.target.classList.contains("pill")){ document.querySelectorAll(".pill").forEach(function(p){p.classList.remove("active");}); e.target.classList.add("active"); applyFilter(); }});
+function openTool(id){
+  $("homeView").classList.add("hidden");
+  document.querySelectorAll(".panel").forEach(function(p){p.classList.remove("open");});
+  var p=$("panel-"+id); if(p) p.classList.add("open");
+  window.scrollTo({top:0});
+  if(id==="password") genPassword();
+  if(id==="age" && !$("ageOn").value) $("ageOn").value=new Date().toISOString().slice(0,10);
+  if(id==="datediff" && !$("ddA").value){ $("ddA").value=new Date().toISOString().slice(0,10); }
+}
+function goHome(){ document.querySelectorAll(".panel").forEach(function(p){p.classList.remove("open");}); $("homeView").classList.remove("hidden"); window.scrollTo({top:0}); }
+document.querySelectorAll("[data-back]").forEach(function(b){ b.addEventListener("click",goHome); });
+
+/* ---------- Unit Converter ---------- */
+var UC = {
+ length:{label:"Length",base:"metre",units:{mm:["Millimetre",0.001],cm:["Centimetre",0.01],m:["Metre",1],km:["Kilometre",1000],inch:["Inch",0.0254],ft:["Foot",0.3048],yd:["Yard",0.9144],mi:["Mile",1609.344]}},
+ weight:{label:"Weight / Mass",base:"kilogram",units:{mg:["Milligram",0.000001],g:["Gram",0.001],kg:["Kilogram",1],t:["Tonne",1000],oz:["Ounce",0.0283495],lb:["Pound",0.453592],st:["Stone",6.35029]}},
+ temperature:{label:"Temperature",temp:true,units:{C:["Celsius (°C)"],F:["Fahrenheit (°F)"],K:["Kelvin (K)"]}},
+ volume:{label:"Volume",base:"litre",units:{ml:["Millilitre",0.001],l:["Litre",1],m3:["Cubic metre",1000],tsp:["Teaspoon (US)",0.00492892],tbsp:["Tablespoon (US)",0.0147868],cup:["Cup (US)",0.236588],gal:["Gallon (US)",3.78541],floz:["Fluid ounce (US)",0.0295735]}},
+ area:{label:"Area",base:"sq metre",units:{sqcm:["Sq centimetre",0.0001],sqm:["Sq metre",1],sqkm:["Sq kilometre",1000000],sqft:["Sq foot",0.092903],sqyd:["Sq yard",0.836127],acre:["Acre",4046.86],ha:["Hectare",10000]}},
+ speed:{label:"Speed",base:"m/s",units:{ms:["Metres / second",1],kmh:["Km / hour",0.277778],mph:["Miles / hour",0.44704],knot:["Knot",0.514444],fts:["Feet / second",0.3048]}},
+ time:{label:"Time",base:"second",units:{ms:["Millisecond",0.001],s:["Second",1],min:["Minute",60],h:["Hour",3600],d:["Day",86400],wk:["Week",604800],mo:["Month (30d)",2592000],yr:["Year (365d)",31536000]}},
+ data:{label:"Data / Storage",base:"byte",units:{bit:["Bit",0.125],B:["Byte",1],KB:["Kilobyte",1024],MB:["Megabyte",1048576],GB:["Gigabyte",1073741824],TB:["Terabyte",1099511627776]}},
+ pressure:{label:"Pressure",base:"pascal",units:{Pa:["Pascal",1],kPa:["Kilopascal",1000],bar:["Bar",100000],psi:["PSI",6894.76],atm:["Atmosphere",101325],mmHg:["mmHg",133.322]}},
+ energy:{label:"Energy",base:"joule",units:{J:["Joule",1],kJ:["Kilojoule",1000],cal:["Calorie",4.184],kcal:["Kilocalorie",4184],kWh:["Kilowatt-hour",3600000],BTU:["BTU",1055.06]}},
+ power:{label:"Power",base:"watt",units:{W:["Watt",1],kW:["Kilowatt",1000],MW:["Megawatt",1000000],hp:["Horsepower",745.7]}}
+};
+var ucCat=$("ucCat"), ucFrom=$("ucFrom"), ucTo=$("ucTo");
+Object.keys(UC).forEach(function(k){ var o=document.createElement("option"); o.value=k; o.textContent=UC[k].label; ucCat.appendChild(o); });
+function ucFillUnits(){
+  var cat=UC[ucCat.value]; ucFrom.innerHTML=""; ucTo.innerHTML="";
+  Object.keys(cat.units).forEach(function(k){ var o1=document.createElement("option"); o1.value=k; o1.textContent=cat.units[k][0]; ucFrom.appendChild(o1); var o2=document.createElement("option"); o2.value=k; o2.textContent=cat.units[k][0]; ucTo.appendChild(o2); });
+  var keys=Object.keys(cat.units); ucFrom.value=keys[0]; ucTo.value=keys[1]||keys[0];
+}
+function toCelsius(v,u){ if(u==="C")return v; if(u==="F")return (v-32)*5/9; return v-273.15; }
+function fromCelsius(v,u){ if(u==="C")return v; if(u==="F")return v*9/5+32; return v+273.15; }
+function ucConvertOne(v,cat,from,to){ if(cat.temp) return fromCelsius(toCelsius(v,from),to); return v*cat.units[from][1]/cat.units[to][1]; }
+function ucRun(){
+  var cat=UC[ucCat.value]; var v=parseFloat($("ucVal").value);
+  if(isNaN(v)){ $("ucResult").textContent="Enter a value"; $("ucAll").innerHTML=""; $("ucFormula").textContent=""; return; }
+  var res=ucConvertOne(v,cat,ucFrom.value,ucTo.value);
+  var outText=fmt(v)+" "+cat.units[ucFrom.value][0]+" = "+fmt(res)+" "+cat.units[ucTo.value][0];
+  $("ucResult").textContent=fmt(res)+" "+ucTo.value;
+  $("ucFormula").textContent=outText;
+  $("ucCopy").onclick=function(){ copyText(outText,"Result copied ✓"); };
+  var html=""; Object.keys(cat.units).forEach(function(k){ html+="<div><span>"+cat.units[k][0]+"</span><b>"+fmt(ucConvertOne(v,cat,ucFrom.value,k))+"</b></div>"; });
+  $("ucAll").innerHTML=html;
+}
+ucCat.addEventListener("change",function(){ucFillUnits();ucRun();});
+[ucFrom,ucTo].forEach(function(el){el.addEventListener("change",ucRun);});
+$("ucVal").addEventListener("input",ucRun);
+$("ucSwap").addEventListener("click",function(){ var a=ucFrom.value; ucFrom.value=ucTo.value; ucTo.value=a; ucRun(); });
+ucFillUnits(); ucRun();
+
+/* ---------- Basic calculator (no eval) ---------- */
+var calc={cur:"0",prev:null,op:null,fresh:true};
+function calcShow(){ $("calcVal").textContent=calc.cur; $("calcExpr").textContent=(calc.prev!==null&&calc.op)?(calc.prev+" "+({"+":"+","-":"−","*":"×","/":"÷","%":"%"}[calc.op])):""; }
+function calcApply(a,b,op){ a=parseFloat(a); b=parseFloat(b); if(isNaN(a)||isNaN(b))return "0"; var r=0; if(op==="+")r=a+b; else if(op==="-")r=a-b; else if(op==="*")r=a*b; else if(op==="/")r=(b===0)?NaN:a/b; else if(op==="%")r=a*b/100; return isNaN(r)?"Error":String(Math.round(r*1e10)/1e10); }
+$("calcGrid").addEventListener("click",function(e){ var k=e.target.dataset.k; if(!k)return;
+  if(/[0-9]/.test(k)){ if(calc.fresh||calc.cur==="0"||calc.cur==="Error"){calc.cur=k;calc.fresh=false;} else if(calc.cur.replace(/[^0-9]/g,"").length<15) calc.cur+=k; }
+  else if(k==="."){ if(calc.fresh){calc.cur="0.";calc.fresh=false;} else if(calc.cur.indexOf(".")===-1) calc.cur+="."; }
+  else if(k==="C"){ calc={cur:"0",prev:null,op:null,fresh:true}; }
+  else if(k==="back"){ calc.cur=calc.cur.length>1?calc.cur.slice(0,-1):"0"; }
+  else if(k==="="){ if(calc.prev!==null&&calc.op){ calc.cur=calcApply(calc.prev,calc.cur,calc.op); calc.prev=null; calc.op=null; calc.fresh=true; } }
+  else { if(calc.prev!==null&&calc.op&&!calc.fresh){ calc.cur=calcApply(calc.prev,calc.cur,calc.op); } calc.prev=calc.cur; calc.op=k; calc.fresh=true; }
+  calcShow();
+});
+calcShow();
+
+/* ---------- Percentage ---------- */
+function pcRun(){
+  var a=parseFloat($("pc1a").value),b=parseFloat($("pc1b").value);
+  $("pc1Out").textContent=(!isNaN(a)&&!isNaN(b))?fmt(a/100*b,2):"—";
+  var c=parseFloat($("pc2a").value),d=parseFloat($("pc2b").value);
+  $("pc2Out").textContent=(!isNaN(c)&&!isNaN(d)&&d!==0)?fmt(c/d*100,2)+"%":"—";
+  var e=parseFloat($("pc3a").value),f=parseFloat($("pc3b").value);
+  $("pc3Out").textContent=(!isNaN(e)&&!isNaN(f)&&e!==0)?(((f-e)/Math.abs(e)*100>=0?"+":"")+fmt((f-e)/Math.abs(e)*100,2)+"%"):"—";
+}
+["pc1a","pc1b","pc2a","pc2b","pc3a","pc3b"].forEach(function(id){$(id).addEventListener("input",pcRun);});
+
+/* ---------- BMI ---------- */
+function bmiRun(){ var h=parseFloat($("bmiH").value),w=parseFloat($("bmiW").value);
+  if(!h||!w||h<=0){$("bmiOut").textContent="—";$("bmiCat").textContent="";$("bmiBar").style.width="0%";return;}
+  var bmi=w/Math.pow(h/100,2); $("bmiOut").textContent=fmt(bmi,1);
+  var cat,color; if(bmi<18.5){cat="Underweight";color="#60a5fa";} else if(bmi<25){cat="Healthy weight ✓";color="#34d399";} else if(bmi<30){cat="Overweight";color="#fbbf24";} else {cat="Obese";color="#f87171";}
+  $("bmiCat").textContent=cat; $("bmiCat").style.color=color;
+  $("bmiBar").style.background=color; $("bmiBar").style.width=Math.min(100,Math.max(4,bmi/40*100))+"%";
+}
+["bmiH","bmiW"].forEach(function(id){$(id).addEventListener("input",bmiRun);});
+
+/* ---------- Age ---------- */
+function ageRun(){ var dobVal=$("ageDob").value; if(!dobVal){$("ageOut").textContent="Pick your date of birth";return;}
+  var dob=new Date(dobVal+"T00:00:00"); var on=$("ageOn").value?new Date($("ageOn").value+"T00:00:00"):new Date();
+  if(dob>on){$("ageOut").textContent="Birth date is after the “on” date";return;}
+  var y=on.getFullYear()-dob.getFullYear(), m=on.getMonth()-dob.getMonth(), d=on.getDate()-dob.getDate();
+  if(d<0){ m--; d+=new Date(on.getFullYear(),on.getMonth(),0).getDate(); } if(m<0){ y--; m+=12; }
+  $("ageOut").textContent=y+" years, "+m+" months, "+d+" days";
+  var days=Math.floor((on-dob)/86400000);
+  $("ageDays").textContent=days.toLocaleString("en-IN"); $("ageWeeks").textContent=Math.floor(days/7).toLocaleString("en-IN");
+  $("ageDow").textContent=dob.toLocaleDateString("en-IN",{weekday:"long"});
+  var next=new Date(on.getFullYear(),dob.getMonth(),dob.getDate()); if(next<=on) next.setFullYear(on.getFullYear()+1);
+  $("ageNext").textContent=Math.ceil((next-on)/86400000)+" days";
+}
+["ageDob","ageOn"].forEach(function(id){$(id).addEventListener("change",ageRun);});
+
+/* ---------- EMI ---------- */
+function emiRun(){ var P=parseFloat($("emiP").value),R=parseFloat($("emiR").value),Y=parseFloat($("emiY").value);
+  if(!P||isNaN(R)||!Y){$("emiOut").textContent="—";return;}
+  var n=Math.round(Y*12), r=R/1200, emi;
+  if(r===0) emi=P/n; else { var f=Math.pow(1+r,n); emi=P*r*f/(f-1); }
+  var tot=emi*n, intr=tot-P;
+  $("emiOut").textContent=money(emi); $("emiPrin").textContent=money(P); $("emiInt").textContent=money(intr); $("emiTot").textContent=money(tot); $("emiMonths").textContent=n;
+  $("emiBarP").style.width=(P/tot*100)+"%"; $("emiBarI").style.width=(intr/tot*100)+"%";
+}
+["emiP","emiR","emiY"].forEach(function(id){$(id).addEventListener("input",emiRun);}); emiRun();
+
+/* ---------- Discount & GST ---------- */
+function discRun(){ var p=parseFloat($("discP").value),d=parseFloat($("discD").value);
+  if(isNaN(p)||isNaN(d)){$("discOut").textContent="—";$("discSave").textContent="—";$("discAmt").textContent="—";}
+  else { var amt=p*d/100; $("discOut").textContent=money(p-amt); $("discSave").textContent=money(amt); $("discAmt").textContent=money(amt); }
+  var g=parseFloat($("gstAmt").value),rate=parseFloat($("gstRate").value);
+  if(isNaN(g)){$("gstAdd").textContent="—";$("gstIn").textContent="—";}
+  else { $("gstAdd").textContent=money(g+g*rate/100)+" (GST "+money(g*rate/100)+")"; $("gstIn").textContent=money(g-g/(1+rate/100)); }
+}
+["discP","discD","gstAmt","gstRate"].forEach(function(id){$(id).addEventListener("input",discRun);$(id).addEventListener("change",discRun);});
+
+/* ---------- Tip ---------- */
+function tipRun(){ var bill=parseFloat($("tipBill").value),pct=parseFloat($("tipPct").value)||0,people=Math.max(1,parseInt($("tipPeople").value)||1);
+  if(isNaN(bill)){$("tipOut").textContent="—";$("tipAmt").textContent="—";$("tipTot").textContent="—";return;}
+  var tip=bill*pct/100, tot=bill+tip; $("tipAmt").textContent=money(tip); $("tipTot").textContent=money(tot); $("tipOut").textContent=money(tot/people);
+}
+["tipBill","tipPct","tipPeople"].forEach(function(id){$(id).addEventListener("input",tipRun);});
+
+/* ---------- Compound interest ---------- */
+function ciRun(){ var P=parseFloat($("ciP").value),R=parseFloat($("ciR").value),Y=parseFloat($("ciY").value),n=parseFloat($("ciN").value);
+  if(!P||isNaN(R)||!Y){$("ciOut").textContent="—";return;}
+  var A=P*Math.pow(1+R/100/n,n*Y); $("ciOut").textContent=money(A); $("ciInt").textContent=money(A-P); $("ciSimple").textContent=money(P+P*R*Y/100);
+}
+["ciP","ciR","ciY","ciN"].forEach(function(id){$(id).addEventListener("input",ciRun);$(id).addEventListener("change",ciRun);}); ciRun();
+
+/* ---------- Date difference ---------- */
+function ddRun(){ var a=$("ddA").value,b=$("ddB").value; if(!a||!b){$("ddOut").textContent="Pick two dates";return;}
+  var d1=new Date(a+"T00:00:00"), d2=new Date(b+"T00:00:00"); if(d2<d1){var t=d1;d1=d2;d2=t;}
+  var days=Math.round((d2-d1)/86400000);
+  var y=d2.getFullYear()-d1.getFullYear(), m=d2.getMonth()-d1.getMonth(), dd=d2.getDate()-d1.getDate();
+  if(dd<0){m--;dd+=new Date(d2.getFullYear(),d2.getMonth(),0).getDate();} if(m<0){y--;m+=12;}
+  $("ddOut").textContent=y+"y "+m+"m "+dd+"d  •  "+days+" days";
+  $("ddDays").textContent=days.toLocaleString("en-IN"); $("ddWeeks").textContent=Math.floor(days/7)+"w "+(days%7)+"d";
+  var work=0, cur=new Date(d1); while(cur<d2){ var dow=cur.getDay(); if(dow!==0&&dow!==6)work++; cur.setDate(cur.getDate()+1); }
+  $("ddWork").textContent=work; $("ddMonths").textContent=fmt(days/30.44,1);
+}
+["ddA","ddB"].forEach(function(id){$(id).addEventListener("change",ddRun);});
+
+/* ---------- Word counter ---------- */
+function wcRun(){ var t=$("wcText").value; var words=t.trim()?t.trim().split(/\s+/).length:0;
+  $("wcWords").textContent=words; $("wcChars").textContent=t.length; $("wcNoSpace").textContent=t.replace(/\s/g,"").length;
+  $("wcSent").textContent=t.trim()?(t.match(/[.!?]+/g)||[]).length|| (words?1:0):0;
+  $("wcPara").textContent=t.trim()?t.split(/\n\s*\n/).filter(function(x){return x.trim();}).length:0;
+  $("wcRead").textContent=words?Math.max(1,Math.round(words/200))+" min":"0 min";
+}
+$("wcText").addEventListener("input",wcRun);
+$("wcClear").addEventListener("click",function(){$("wcText").value="";wcRun();});
+$("wcCopy").addEventListener("click",function(){copyText($("wcText").value,"Text copied ✓");});
+
+/* ---------- Password ---------- */
+function genPassword(){
+  var sets=""; if($("pwUpper").checked)sets+="ABCDEFGHIJKLMNOPQRSTUVWXYZ"; if($("pwLower").checked)sets+="abcdefghijklmnopqrstuvwxyz"; if($("pwNums").checked)sets+="0123456789"; if($("pwSyms").checked)sets+="!@#$%^&*()-_=+[]{}<>?";
+  var len=parseInt($("pwLen").value); $("pwLenLabel").textContent=len;
+  if(!sets){$("pwOut").textContent="Tick at least one option";return;}
+  var arr=new Uint32Array(len); crypto.getRandomValues(arr); var pw="";
+  for(var i=0;i<len;i++) pw+=sets[arr[i]%sets.length];
+  $("pwOut").textContent=pw; $("pwOut").dataset.pw=pw;
+  var score=Math.min(100, len*3 + sets.length); $("pwBar").style.width=score+"%";
+  $("pwBar").style.background=score>70?"#34d399":(score>40?"#fbbf24":"#f87171");
+  $("pwNote").textContent=score>70?"Strong — good length and variety.":(score>40?"Medium — try longer or add symbols.":"Weak — make it longer.");
+}
+["pwLen","pwUpper","pwLower","pwNums","pwSyms"].forEach(function(id){$(id).addEventListener("input",genPassword);$(id).addEventListener("change",genPassword);});
+$("pwGen").addEventListener("click",genPassword);
+$("pwCopy").addEventListener("click",function(){copyText($("pwOut").dataset.pw||$("pwOut").textContent,"Password copied ✓");});
+
+/* ---------- Random number ---------- */
+$("rnGen").addEventListener("click",function(){
+  var min=Math.ceil(parseFloat($("rnMin").value)), max=Math.floor(parseFloat($("rnMax").value)), count=Math.min(50,Math.max(1,parseInt($("rnCount").value)||1));
+  if(isNaN(min)||isNaN(max)||max<min){$("rnOut").textContent="Check min & max";return;}
+  var out=[]; for(var i=0;i<count;i++){ var buf=new Uint32Array(1); crypto.getRandomValues(buf); out.push(min+(buf[0]%(max-min+1))); }
+  $("rnOut").textContent=out.join("  •  ");
+});
+</script>
+</body>
+</html>
