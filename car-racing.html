@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Car Racing — Dodge Traffic, Chase the High Score</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef1f3; --surface:#ffffff; --surface2:#f7f8f9; --ink:#101418; --muted:#5b6770; --line:#dde3e7;
+  --red:#e10600; --red-dark:#b00500; --yellow:#ffc400; --green:#0a9d58; --road:#1c2228;
+  --shadow:0 12px 32px rgba(16,20,24,.12);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0d1114; --surface:#161c21; --surface2:#1d252c; --ink:#f2f5f7; --muted:#a7b3bc; --line:#2a353d; --shadow:0 12px 32px rgba(0,0,0,.45); }
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:"Barlow",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;-webkit-tap-highlight-color:transparent}
+button{font-family:inherit;min-height:44px;cursor:pointer}
+.wrap{max-width:1060px;margin:0 auto;padding:16px 16px 32px}
+.topbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.eyebrow i{width:28px;height:6px;background:var(--red);display:inline-block;border-radius:2px}
+h1{font-family:"Barlow Condensed",sans-serif;font-size:clamp(38px,6vw,58px);line-height:.95;margin:2px 0 4px;letter-spacing:.01em;text-transform:uppercase}
+h1 span{color:var(--red)}
+.sub{margin:0;color:var(--muted);font-size:16px;max-width:560px}
+.stats{display:flex;gap:8px;flex-wrap:wrap}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 12px;min-width:92px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.stat b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:26px;line-height:1}
+.stat span{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.layout{display:grid;grid-template-columns:1fr 300px;gap:16px;align-items:start}
+@media(max-width:820px){.layout{grid-template-columns:1fr}}
+.game-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
+.game-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line);background:var(--surface2)}
+.live{display:flex;gap:14px;flex-wrap:wrap;font-weight:700;font-size:14px}
+.live strong{font-family:"Barlow Condensed",sans-serif;font-size:20px}
+.live em{font-style:normal;color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.06em;display:block;line-height:1}
+.icon-btn{width:44px;height:44px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-size:18px;display:grid;place-items:center;padding:0}
+.stage{position:relative;background:#0f151a;display:flex;justify-content:center}
+canvas{display:block;width:100%;max-width:440px;aspect-ratio:11/16;height:auto;touch-action:none;user-select:none}
+.overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:20px;text-align:center;background:rgba(8,12,15,.72);backdrop-filter:blur(2px)}
+.overlay[hidden]{display:none}
+.panel{background:#fff;color:#101418;border-radius:16px;padding:22px 20px;max-width:340px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.panel h2{font-family:"Barlow Condensed",sans-serif;font-size:36px;line-height:1;margin:0 0 6px;text-transform:uppercase}
+.panel p{margin:6px 0 14px;color:#4b5862;font-size:15px}
+.big-score{font-family:"Barlow Condensed",sans-serif;font-size:52px;line-height:1;color:var(--red)}
+.btn{border:0;border-radius:999px;padding:12px 22px;font-weight:800;font-size:16px;background:var(--red);color:#fff;box-shadow:0 6px 0 var(--red-dark)}
+.btn:active{transform:translateY(2px);box-shadow:0 4px 0 var(--red-dark)}
+.btn-yellow{background:var(--yellow);color:#111;box-shadow:0 6px 0 #c99700}
+.btn-ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line);box-shadow:none}
+.controls{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:10px;padding:12px;background:var(--surface)}
+.ctrl{height:60px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface2);font-size:26px;font-weight:800;color:var(--ink)}
+.ctrl small{display:block;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.ctrl.nitro{background:var(--yellow);border-color:#e0aa00;color:#111}
+.ctrl:active{transform:scale(.97)}
+.keys{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;padding:0 12px 12px;color:var(--muted);font-size:13px}
+kbd{background:var(--surface2);border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:2px 7px;font-family:inherit;font-weight:700;color:var(--ink);font-size:12px}
+.side{display:flex;flex-direction:column;gap:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px}
+.card h3{font-family:"Barlow Condensed",sans-serif;font-size:22px;margin:0 0 8px;text-transform:uppercase;letter-spacing:.02em}
+.card p,.card li{font-size:15px;color:var(--muted)}
+.card ul{margin:8px 0 0;padding-left:18px}
+.card li{margin:5px 0}
+.meter{height:10px;background:var(--surface2);border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-top:6px}
+.meter i{display:block;height:100%;width:0%;background:var(--red);transition:width .15s}
+.legend{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.chip{font-size:13px;font-weight:700;border:1px solid var(--line);background:var(--surface2);border-radius:999px;padding:6px 10px}
+.checker{height:14px;background:repeating-conic-gradient(#111 0% 25%, #fff 0% 50%) 0 0/16px 16px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);opacity:.9}
+footer{margin-top:16px;text-align:center;color:var(--muted);font-size:14px}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5931774255303481"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div>
+      <div class="eyebrow"><i></i> OOPS ZONE &bull; Play Free</div>
+      <h1>Car <span>Racing</span></h1>
+      <p class="sub">Dodge the traffic, grab the coins and use nitro at the right moment. How long can you stay on the road?</p>
+    </div>
+    <div class="stats" aria-label="Your best results this visit">
+      <div class="stat"><b id="bestScore">0</b><span>Best score</span></div>
+      <div class="stat"><b id="bestDist">0 m</b><span>Best distance</span></div>
+      <div class="stat"><b id="gamesPlayed">0</b><span>Races</span></div>
+    </div>
+  </div>
+
+  <div class="layout">
+    <section class="game-card" aria-label="Car racing game">
+      <div class="game-head">
+        <div class="live">
+          <div><em>Score</em><strong id="hudScore">0</strong></div>
+          <div><em>Speed</em><strong><span id="hudSpeed">0</span> km/h</strong></div>
+          <div><em>Coins</em><strong>● <span id="hudCoins">0</span></strong></div>
+          <div><em>Level</em><strong id="hudLevel">1</strong></div>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button class="icon-btn" id="soundBtn" aria-label="Turn sound on or off" title="Sound">🔊</button>
+          <button class="icon-btn" id="pauseBtn" aria-label="Pause or resume game" title="Pause">⏸</button>
+        </div>
+      </div>
+
+      <div class="stage" id="stage">
+        <canvas id="game" width="440" height="640" aria-label="Racing track. Use left and right arrow keys or the on-screen buttons to steer."></canvas>
+
+        <div class="overlay" id="startOverlay">
+          <div class="panel">
+            <div style="font-size:40px;line-height:1;margin-bottom:8px">🏎️</div>
+            <h2>Ready to race?</h2>
+            <p>Steer with <b>← →</b> or the buttons below. Hold <b>NITRO</b> for a burst of speed — but traffic gets faster too.</p>
+            <button class="btn" id="startBtn">▶ &nbsp;Start Race</button>
+            <p style="font-size:13px;margin-top:12px">Tip: near misses earn bonus points. Coins are worth 25 each.</p>
+          </div>
+        </div>
+
+        <div class="overlay" id="overOverlay" hidden>
+          <div class="panel">
+            <div style="font-size:36px;line-height:1">💥</div>
+            <h2>Race over</h2>
+            <div class="big-score" id="finalScore">0</div>
+            <p id="finalDetail">You travelled 0 m</p>
+            <p id="newBest" style="color:#0a7a44;font-weight:800" hidden>★ New best score!</p>
+            <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+              <button class="btn" id="againBtn">↻ &nbsp;Race Again</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="overlay" id="pauseOverlay" hidden>
+          <div class="panel">
+            <h2>Paused</h2>
+            <p>Take a breath. Your race is waiting.</p>
+            <button class="btn btn-yellow" id="resumeBtn">▶ &nbsp;Keep Racing</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="checker" aria-hidden="true"></div>
+      <div class="controls">
+        <button class="ctrl" id="leftBtn" aria-label="Steer left">◀<small>Left</small></button>
+        <button class="ctrl nitro" id="nitroBtn" aria-label="Use nitro boost">⚡ NITRO<small>Hold for boost</small></button>
+        <button class="ctrl" id="rightBtn" aria-label="Steer right">▶<small>Right</small></button>
+      </div>
+      <div class="keys">Keyboard: <span><kbd>←</kbd> <kbd>→</kbd> steer</span> <span><kbd>Shift</kbd> nitro</span> <span><kbd>P</kbd> pause</span> <span><kbd>Enter</kbd> start</span></div>
+      <div style="padding:0 12px 12px">
+        <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700"><span>NITRO</span><span id="nitroLabel">100%</span></div>
+        <div class="meter"><i id="nitroBar"></i></div>
+      </div>
+    </section>
+
+    <aside class="side">
+      <div class="card">
+        <h3>How to play</h3>
+        <ul>
+          <li><b>Steer</b> — arrow keys, A / D, swipe on the track, or the ◀ ▶ buttons.</li>
+          <li><b>Nitro</b> — hold Shift or the yellow NITRO button. It refills as you drive.</li>
+          <li><b>Score</b> — distance + coins (25 pts) + near misses (15 pts).</li>
+          <li><b>Levels</b> — every 400 m the traffic gets quicker and closer together.</li>
+          <li><b>One crash ends the race</b> — so leave yourself an escape lane.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Pro tips</h3>
+        <ul>
+          <li>Stay near the middle lane — you can escape to either side.</li>
+          <li>Save nitro for open stretches, not busy traffic.</li>
+          <li>Coins often sit in the riskiest lane. Only chase them when the road ahead is clear.</li>
+          <li>Watch two cars ahead, not just the one in front of you.</li>
+        </ul>
+        <div class="legend"><span class="chip">🪙 Coin +25</span><span class="chip">💨 Near miss +15</span><span class="chip">⚡ Nitro = 1.6× speed</span></div>
+      </div>
+      <div class="card">
+        <h3>Good for all ages</h3>
+        <p>Big buttons, bright cars and no downloads — it works on phone, tablet and computer. Great for a quick 1-minute break or a family high-score challenge: pass the phone and see who lasts longest.</p>
+        <button class="btn btn-ghost" id="resetBestBtn" style="width:100%">Reset best scores</button>
+      </div>
+    </aside>
+  </div>
+
+  <footer>Built for OOPS ZONE — more free games and brain puzzles on the blog. Best scores above are kept for this visit only.</footer>
+</div>
+
+<script>
+(function(){
+  var canvas=document.getElementById('game'), ctx=canvas.getContext('2d');
+  var W=440,H=640;
+  var hudScore=document.getElementById('hudScore'),hudSpeed=document.getElementById('hudSpeed'),hudCoins=document.getElementById('hudCoins'),hudLevel=document.getElementById('hudLevel');
+  var bestScoreEl=document.getElementById('bestScore'),bestDistEl=document.getElementById('bestDist'),gamesEl=document.getElementById('gamesPlayed');
+  var nitroBar=document.getElementById('nitroBar'),nitroLabel=document.getElementById('nitroLabel');
+  var startOv=document.getElementById('startOverlay'),overOv=document.getElementById('overOverlay'),pauseOv=document.getElementById('pauseOverlay');
+
+  var state='ready'; // ready | playing | paused | over
+  var bestScore=0,bestDist=0,games=0;
+  var score=0,coins=0,dist=0,speed=0,baseSpeed=0,level=1,nitro=100,nitroOn=false;
+  var roadOff=0,spawnT=0,coinT=0,time=0,shake=0;
+  var keys={};
+  var player={x:W/2,y:H-130,w:44,h:76,vx:0,tilt:0};
+  var enemies=[],coinList=[],parts=[];
+  var colors=['#ff3b30','#ff9500','#34c759','#0a84ff','#bf5af2','#ffcc00','#64d2ff','#ff6482'];
+  var muted=false, audioCtx=null;
+
+  function beep(freq,dur,type,vol){
+    if(muted) return;
+    try{
+      if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+      if(audioCtx.state==='suspended') audioCtx.resume();
+      var o=audioCtx.createOscillator(),g=audioCtx.createGain();
+      o.type=type||'square'; o.frequency.value=freq;
+      g.gain.setValueAtTime(vol||0.06,audioCtx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+(dur||0.08));
+      o.connect(g); g.connect(audioCtx.destination); o.start(); o.stop(audioCtx.currentTime+(dur||0.08));
+    }catch(e){}
+  }
+  function laneX(i){ return 92+i*88; } // 3 lanes: 92,180,268 -> plus offset; road from 55 to 385
+  // Road geometry: road x 58..382, lanes centred:
+  function laneCenter(i){ return 103 + i*117; } // 103,220,337
+
+  function reset(){
+    score=0;coins=0;dist=0;level=1;nitro=100;nitroOn=false;baseSpeed=5.2;speed=0;
+    enemies=[];coinList=[];parts=[];spawnT=30;coinT=90;shake=0;
+    player.x=W/2;player.vx=0;player.tilt=0;
+    updateHUD();
+  }
+  function updateHUD(){
+    hudScore.textContent=Math.floor(score);
+    hudSpeed.textContent=Math.round(speed*14);
+    hudCoins.textContent=coins;
+    hudLevel.textContent=level;
+    nitroBar.style.width=nitro+'%';
+    nitroBar.style.background = nitroOn ? '#e10600' : (nitro<30 ? '#ff9500' : '#0a9d58');
+    nitroLabel.textContent=Math.round(nitro)+'%';
+  }
+  function startGame(){
+    reset(); state='playing'; games++; gamesEl.textContent=games;
+    startOv.hidden=true; overOv.hidden=true; pauseOv.hidden=true;
+    beep(520,.09,'square',.07); setTimeout(function(){beep(780,.12,'square',.07)},110);
+  }
+  function endGame(){
+    state='over'; shake=14; beep(140,.35,'sawtooth',.09);
+    var isBest = score>bestScore;
+    if(isBest) bestScore=Math.floor(score);
+    if(dist>bestDist) bestDist=Math.floor(dist);
+    bestScoreEl.textContent=bestScore; bestDistEl.textContent=bestDist+' m';
+    document.getElementById('finalScore').textContent=Math.floor(score);
+    document.getElementById('finalDetail').textContent='You travelled '+Math.floor(dist)+' m • collected '+coins+' coins • reached level '+level;
+    document.getElementById('newBest').hidden=!isBest;
+    overOv.hidden=false;
+  }
+  function togglePause(force){
+    if(state==='playing'){ state='paused'; pauseOv.hidden=false; }
+    else if(state==='paused'){ state='playing'; pauseOv.hidden=true; }
+  }
+
+  function spawnEnemy(){
+    var lane=Math.floor(Math.random()*3);
+    // avoid spawning on top of a recent enemy in same lane
+    for(var i=0;i<enemies.length;i++){ if(enemies[i].lane===lane && enemies[i].y<140) return; }
+    enemies.push({lane:lane,x:laneCenter(lane),y:-100,w:46,h:80,spd:1.6+Math.random()*1.6,color:colors[Math.floor(Math.random()*colors.length)],passed:false});
+  }
+  function spawnCoin(){
+    var lane=Math.floor(Math.random()*3);
+    coinList.push({x:laneCenter(lane),y:-30,r:13,spin:Math.random()*6});
+  }
+  function burst(x,y,n,col){
+    for(var i=0;i<n;i++) parts.push({x:x,y:y,vx:(Math.random()-.5)*4,vy:(Math.random()-.5)*4-1,life:22+Math.random()*16,col:col||'#ffc400',r:2+Math.random()*3});
+  }
+
+  function drawCar(x,y,w,h,color,isPlayer,tilt){
+    ctx.save(); ctx.translate(x,y); if(tilt) ctx.rotate(tilt);
+    var hw=w/2,hh=h/2;
+    // shadow
+    ctx.fillStyle='rgba(0,0,0,.28)'; roundRect(-hw+3,-hh+5,w,h,10); ctx.fill();
+    // body
+    ctx.fillStyle=color; roundRect(-hw,-hh,w,h,10); ctx.fill();
+    ctx.fillStyle='rgba(255,255,255,.18)'; roundRect(-hw+4,-hh+4,w-8,16,7); ctx.fill();
+    // cabin
+    ctx.fillStyle='#16202a'; roundRect(-hw+7,-hh+18,w-14,30,7); ctx.fill();
+    ctx.fillStyle='#9fd8ef'; roundRect(-hw+10,-hh+21,w-20,12,5); ctx.fill();
+    ctx.fillStyle='#16202a'; roundRect(-hw+7,4,w-14,16,6); ctx.fill();
+    // wheels
+    ctx.fillStyle='#0b0e11';
+    [[-hw-2,-hh+10],[hw-6,-hh+10],[-hw-2,hh-22],[hw-6,hh-22]].forEach(function(p){ roundRect(p[0],p[1],8,14,3); ctx.fill(); });
+    // lights
+    ctx.fillStyle= isPlayer ? '#ffe66d':'#fff3b0';
+    ctx.beginPath(); ctx.arc(-hw+9,-hh+3,4,0,7); ctx.arc(hw-9,-hh+3,4,0,7); ctx.fill();
+    ctx.fillStyle='#ff2d20'; ctx.fillRect(-hw+5,hh-5,10,4); ctx.fillRect(hw-15,hh-5,10,4);
+    if(isPlayer){ ctx.fillStyle='#fff'; ctx.font='bold 13px Barlow, sans-serif'; ctx.textAlign='center'; ctx.fillText('YOU',0,2); }
+    ctx.restore();
+  }
+  function roundRect(x,y,w,h,r){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
+
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    ctx.save();
+    if(shake>0){ ctx.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake); shake*=.86; if(shake<.4)shake=0; }
+    // grass / shoulders
+    ctx.fillStyle='#2e7d32'; ctx.fillRect(0,0,W,H);
+    ctx.fillStyle='#388e3c';
+    for(var gy=-40;gy<H+40;gy+=64){ var yy=((gy+roadOff*0.6)%(H+80)+H+80)%(H+80)-40; ctx.fillRect(0,yy,52,30); ctx.fillRect(W-52,yy+20,52,30); }
+    // road
+    ctx.fillStyle='#232a31'; ctx.fillRect(56,0,W-112,H);
+    ctx.fillStyle='#e10600'; ctx.fillRect(56,0,8,H); ctx.fillRect(W-64,0,8,H);
+    ctx.fillStyle='#ffffff';
+    for(var s=0;s<H;s+=56){ var sy=((s+roadOff)%56+56)%56; if(Math.floor((s)/56)%2===0){ ctx.fillRect(56,sy-28,8,28); ctx.fillRect(W-64,sy-28,8,28);} }
+    // lane dashes
+    ctx.fillStyle='#f5d90a';
+    [163,277].forEach(function(lx){ for(var d=-60;d<H+60;d+=62){ var dy=((d+roadOff)%62+62)%62-30; roundRect(lx-4,dy,8,36,4); ctx.fill(); } });
+    // coins
+    coinList.forEach(function(c){
+      ctx.save(); ctx.translate(c.x,c.y); var sq=Math.abs(Math.cos(c.spin));
+      ctx.fillStyle='#ffc400'; ctx.beginPath(); ctx.ellipse(0,0,13*Math.max(.25,sq),13,0,0,7); ctx.fill();
+      ctx.strokeStyle='#b8860b'; ctx.lineWidth=2; ctx.stroke();
+      ctx.fillStyle='#7a5200'; ctx.font='bold 13px Barlow'; ctx.textAlign='center'; ctx.fillText('★',0,5); ctx.restore();
+    });
+    // enemies
+    enemies.forEach(function(e){ drawCar(e.x,e.y+e.h/2,e.w,e.h,e.color,false,0); });
+    // particles
+    parts.forEach(function(p){ ctx.globalAlpha=Math.max(0,p.life/30); ctx.fillStyle=p.col; ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,7); ctx.fill(); });
+    ctx.globalAlpha=1;
+    // player exhaust
+    if(state==='playing' && Math.random()<.6) parts.push({x:player.x+(Math.random()-.5)*10,y:player.y+player.h-2,vx:0,vy:2.4,life:16,col: nitroOn?'#ff9500':'#cfd8dc',r:nitroOn?4:2.5});
+    drawCar(player.x,player.y,player.w,player.h,'#e10600',true,player.tilt);
+    if(nitroOn && state==='playing'){
+      ctx.strokeStyle='rgba(255,255,255,.35)'; ctx.lineWidth=3;
+      for(var l=0;l<4;l++){ var lx2=Math.random()*W; ctx.beginPath(); ctx.moveTo(lx2,Math.random()*H); ctx.lineTo(lx2,Math.random()*H+60); ctx.stroke(); }
+    }
+    ctx.restore();
+    // vignette speed label when paused/ready handled by overlays
+  }
+
+  var last=0;
+  function loop(ts){
+    requestAnimationFrame(loop);
+    var dt=Math.min(32, ts-(last||ts)); last=ts; var f=dt/16.7;
+    if(state==='playing'){
+      time+=dt;
+      var target = (keys.left?-1:0)+(keys.right?1:0);
+      player.vx += target*1.15*f;
+      player.vx*=.78; player.x+=player.vx*f;
+      player.tilt = player.vx*.022;
+      if(player.x<92) {player.x=92;player.vx=0;} if(player.x>W-92){player.x=W-92;player.vx=0;}
+      nitroOn = !!keys.nitro && nitro>1;
+      if(nitroOn){ nitro=Math.max(0,nitro-.55*f); } else { nitro=Math.min(100,nitro+.16*f); }
+      level = 1+Math.floor(dist/400);
+      baseSpeed = 5.2 + (level-1)*.55;
+      speed += (((nitroOn? baseSpeed*1.6:baseSpeed))-speed)*.06*f;
+      roadOff += speed*f;
+      dist += speed*f*.09; score += speed*f*.11;
+      spawnT-=f; if(spawnT<=0){ spawnEnemy(); spawnT=Math.max(26, 62-(level*4)) + Math.random()*22; }
+      coinT-=f; if(coinT<=0){ spawnCoin(); coinT=110+Math.random()*130; }
+      // enemies
+      for(var i=enemies.length-1;i>=0;i--){ var e=enemies[i]; e.y += (speed-e.spd)*f;
+        if(!e.passed && e.y>player.y+30){ e.passed=true; }
+        if(e.y>H+120) enemies.splice(i,1);
+        // collision
+        if(Math.abs(e.x-player.x)<40 && Math.abs((e.y+e.h/2)-player.y)<68){ burst(player.x,player.y,26,'#ff3b30'); draw(); endGame(); return; }
+        // near miss
+        if(!e.counted && e.y>player.y+44 && Math.abs(e.x-player.x)<86 && Math.abs(e.x-player.x)>=40){ e.counted=true; score+=15; burst(player.x,player.y-30,8,'#64d2ff'); beep(980,.06,'sine',.05); }
+      }
+      for(var j=coinList.length-1;j>=0;j--){ var c=coinList[j]; c.y+=speed*f; c.spin+=.09*f;
+        if(Math.abs(c.x-player.x)<42 && Math.abs(c.y-player.y)<52){ coins++; score+=25; burst(c.x,c.y,10,'#ffc400'); beep(1240,.07,'sine',.06); coinList.splice(j,1); continue; }
+        if(c.y>H+40) coinList.splice(j,1);
+      }
+      for(var k=parts.length-1;k>=0;k--){ var p=parts[k]; p.x+=p.vx*f;p.y+=p.vy*f;p.life-=f; if(p.life<=0)parts.splice(k,1); }
+      updateHUD();
+    } else {
+      // idle road scroll on menus
+      roadOff += (state==='ready'?1.2:0);
+      for(var m=parts.length-1;m>=0;m--){ var q=parts[m]; q.x+=q.vx;q.y+=q.vy;q.life--; if(q.life<=0)parts.splice(m,1); }
+    }
+    draw();
+  }
+  requestAnimationFrame(loop);
+  reset();
+
+  // Input
+  function press(dir,on){ keys[dir]=on; }
+  function bindHold(id,dir){
+    var el=document.getElementById(id);
+    var on=function(e){ e.preventDefault(); if(state==='ready') startGame(); press(dir,true); };
+    var off=function(e){ e.preventDefault(); press(dir,false); };
+    el.addEventListener('pointerdown',on); el.addEventListener('pointerup',off); el.addEventListener('pointerleave',off); el.addEventListener('pointercancel',off);
+    el.addEventListener('touchstart',on,{passive:false}); el.addEventListener('touchend',off);
+  }
+  bindHold('leftBtn','left'); bindHold('rightBtn','right'); bindHold('nitroBtn','nitro');
+
+  var touchX=null;
+  canvas.addEventListener('touchstart',function(e){ touchX=e.touches[0].clientX; },{passive:true});
+  canvas.addEventListener('touchmove',function(e){
+    if(touchX===null) return; var dx=e.touches[0].clientX-touchX;
+    if(Math.abs(dx)>14){ player.x+=dx*1.4; touchX=e.touches[0].clientX; if(state==='ready') startGame(); }
+  },{passive:true});
+  canvas.addEventListener('touchend',function(){ touchX=null; });
+
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowLeft'||e.key==='a'||e.key==='A'){ keys.left=true; e.preventDefault(); }
+    if(e.key==='ArrowRight'||e.key==='d'||e.key==='D'){ keys.right=true; e.preventDefault(); }
+    if(e.key==='Shift'){ keys.nitro=true; }
+    if(e.key==='ArrowUp'||e.key==='w'||e.key==='W'){ keys.nitro=true; }
+    if(e.key==='p'||e.key==='P'||e.key==='Escape'){ if(state==='playing'||state==='paused') togglePause(); }
+    if(e.key==='Enter'||e.key===' '){ if(state==='ready'||state==='over'){ startGame(); e.preventDefault(); } }
+  });
+  document.addEventListener('keyup',function(e){
+    if(e.key==='ArrowLeft'||e.key==='a'||e.key==='A') keys.left=false;
+    if(e.key==='ArrowRight'||e.key==='d'||e.key==='D') keys.right=false;
+    if(e.key==='Shift'||e.key==='ArrowUp'||e.key==='w'||e.key==='W') keys.nitro=false;
+  });
+
+  document.getElementById('startBtn').addEventListener('click',startGame);
+  document.getElementById('againBtn').addEventListener('click',startGame);
+  document.getElementById('resumeBtn').addEventListener('click',function(){ togglePause(); });
+  document.getElementById('pauseBtn').addEventListener('click',function(){ if(state==='playing'||state==='paused') togglePause(); });
+  var soundBtn=document.getElementById('soundBtn');
+  soundBtn.addEventListener('click',function(){ muted=!muted; soundBtn.textContent=muted?'🔇':'🔊'; if(!muted) beep(880,.06,'sine',.05); });
+  document.getElementById('resetBestBtn').addEventListener('click',function(){ bestScore=0;bestDist=0;games=0; bestScoreEl.textContent='0'; bestDistEl.textContent='0 m'; gamesEl.textContent='0'; });
+})();
+</script>
+</body>
+</html>
