@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="Compress, resize, convert, crop and rotate images online free — JPG, PNG and WebP. Private: your image is processed in your browser and never uploaded. No sign-up, works on mobile and desktop." />
+<meta name="keywords" content="compress image online free, resize image, convert JPG to PNG, PNG to WebP, crop image online, rotate image, OOPS ZONE tools" />
+<meta property="og:title" content="Image Compressor, Resizer &amp; Converter Online Free — OOPS ZONE Tools" />
+<meta property="og:description" content="Compress, resize, convert, crop and rotate JPG, PNG and WebP images free in your browser. Nothing is uploaded." />
+<meta property="og:type" content="website" />
+<link rel="icon" href="data:," />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<title>Image Compressor, Resizer &amp; Converter Online Free — OOPS ZONE Tools</title>
+<style>
+  :root{--bg:#0f172a;--bg-2:#0b1120;--panel:#1e293b;--panel-2:#162032;--border:#334155;--border-soft:#263449;--text:#f8fafc;--muted:#cbd5e1;--muted-2:#a8b8cc;--purple:#7c3aed;--purple-hover:#6d28d9;--purple-soft:#c4b5fd;--green:#86efac;--amber:#fde68a;--red:#fecaca;--radius:16px}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6}
+  button,select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.75rem}
+  a{color:var(--purple-soft)}
+  :focus-visible{outline:3px solid var(--purple-soft);outline-offset:2px;border-radius:6px}
+  .wrap{max-width:880px;margin:0 auto;padding:0 16px 48px}
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0 6px;flex-wrap:wrap}
+  .back-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;background:var(--panel);border:1px solid var(--border);border-radius:999px;color:var(--text);text-decoration:none;font-size:.9rem;font-weight:600}
+  .brand{font-weight:800;letter-spacing:.04em;font-size:.85rem;color:var(--muted)}
+  .brand strong{color:var(--text)} .brand span{color:var(--purple-soft)}
+  .hero{padding:22px 0 8px}
+  .hero h1{margin:0 0 10px;font-size:clamp(1.7rem,5.5vw,2.6rem);line-height:1.15;font-weight:800}
+  .accent{color:var(--purple-soft)}
+  .lead{margin:0;color:var(--muted);max-width:660px}
+  .badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .badge{font-size:.8rem;font-weight:600;color:var(--muted);background:var(--panel-2);border:1px solid var(--border-soft);padding:6px 12px;border-radius:999px}
+  .badge b{color:var(--text)}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-top:22px}
+  .card h2{margin:0 0 12px;font-size:1.2rem}
+  .drop{display:block;border:2px dashed var(--border);border-radius:12px;padding:26px 16px;text-align:center;background:var(--bg-2);cursor:pointer;color:var(--muted)}
+  .drop:hover,.drop.over{border-color:var(--purple-soft)}
+  .drop strong{color:var(--text);display:block;font-size:1.05rem;margin-bottom:4px}
+  .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .privacy{margin:12px 0 0;color:var(--muted);font-size:.92rem}
+  .privacy strong{color:var(--green)}
+  .hidden{display:none!important}
+  .preview-grid{display:grid;gap:16px;grid-template-columns:1fr;margin-top:16px}
+  @media(min-width:640px){.preview-grid{grid-template-columns:1fr 1fr}}
+  figure{margin:0}
+  figcaption{font-weight:700;margin-bottom:8px}
+  .preview-box{background:repeating-conic-gradient(#24344d 0 25%,#162032 0 50%) 0 0/20px 20px;border:1px solid var(--border-soft);border-radius:12px;min-height:140px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .preview-box img{max-width:100%;max-height:320px;display:block}
+  .meta{color:var(--muted);font-size:.92rem;margin:10px 0 0;overflow-wrap:anywhere}
+  .meta strong{color:var(--text)}
+  .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 4px}
+  .tab{border:1px solid var(--border);background:var(--panel-2);color:var(--text);border-radius:999px;padding:9px 15px;font:inherit;font-weight:700;cursor:pointer;min-height:44px}
+  .tab[aria-selected="true"]{background:var(--purple);border-color:var(--purple);color:#fff}
+  .panel{padding-top:16px}
+  .panel h3{margin:0 0 6px;font-size:1.08rem}
+  .panel>p{color:var(--muted);margin:0 0 16px;font-size:.94rem}
+  .controls{display:grid;grid-template-columns:1fr;gap:16px}
+  @media(min-width:640px){.controls{grid-template-columns:1fr 1fr}.controls .full{grid-column:1/-1}}
+  .control label{display:flex;justify-content:space-between;gap:10px;font-weight:600;font-size:.93rem;margin-bottom:6px}
+  .val{background:var(--bg-2);border:1px solid var(--border-soft);color:var(--purple-soft);font-weight:700;font-size:.85rem;padding:2px 10px;border-radius:999px}
+  select,input[type="number"]{width:100%;background:var(--bg-2);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-size:1rem;font-family:inherit;min-height:44px}
+  input[type="range"]{width:100%;accent-color:var(--purple);height:44px;cursor:pointer}
+  input:disabled{opacity:.45}
+  .check{display:flex;gap:10px;align-items:center;font-weight:600;min-height:44px;cursor:pointer}
+  .control label.check{justify-content:flex-start}
+  .check input{width:22px;height:22px;accent-color:var(--purple);flex:none}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--border);background:var(--panel-2);color:var(--text);border-radius:10px;padding:10px 16px;font-size:.95rem;font-weight:700;cursor:pointer;font-family:inherit;min-height:44px;text-decoration:none}
+  .btn:hover{border-color:var(--purple-soft)}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .btn.primary{background:var(--purple);border-color:var(--purple);color:#fff;padding:12px 24px;border-radius:12px}
+  .btn.primary:hover{background:var(--purple-hover)}
+  .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;align-items:center}
+  .note{color:var(--muted);font-size:.88rem;margin:8px 0 0}
+  .status{margin-top:16px;color:var(--muted);min-height:24px;font-size:.94rem}
+  .status strong{color:var(--text)}
+  .error{display:none;margin-top:16px;padding:12px 14px;background:#3b1220;border:1px solid #f87171;border-radius:10px;color:var(--red);font-size:.94rem}
+  .error.show{display:block}
+  .crop-stage{position:relative;line-height:0;background:var(--bg-2);border:1px solid var(--border-soft);border-radius:12px;overflow:hidden;width:fit-content;max-width:100%;margin:0 auto 16px}
+  .crop-stage img{max-width:100%;max-height:420px;width:auto;height:auto;display:block}
+  /* Stage shrinks to the displayed image (no letterboxing), so overlay % line up with image %. */
+  .crop-box{position:absolute;border:3px solid #c4b5fd;box-shadow:0 0 0 9999px rgba(2,6,23,.62);pointer-events:none}
+  .related{display:grid;gap:12px;grid-template-columns:1fr}
+  @media(min-width:640px){.related{grid-template-columns:1fr 1fr 1fr}}
+  .related a{display:block;background:var(--panel);border:1px solid var(--border-soft);border-radius:12px;padding:16px;color:var(--text);text-decoration:none;font-weight:700}
+  .related a span{display:block;color:var(--muted);font-weight:400;font-size:.9rem;margin-top:4px}
+  section.info{margin-top:40px}
+  section.info h2{font-size:1.4rem;margin:0 0 14px}
+  .steps{display:grid;gap:12px;grid-template-columns:1fr}
+  @media(min-width:640px){.steps{grid-template-columns:1fr 1fr}}
+  .step{background:var(--panel);border:1px solid var(--border-soft);border-radius:12px;padding:16px}
+  .num{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--purple);color:#fff;font-weight:800;margin-bottom:8px}
+  .step h3{margin:0 0 5px;font-size:1rem}.step p{margin:0;color:var(--muted);font-size:.92rem}
+  details.faq{background:var(--panel);border:1px solid var(--border-soft);border-radius:12px;margin-bottom:10px}
+  details.faq summary{cursor:pointer;padding:14px 16px;font-weight:700;min-height:44px}
+  .answer{padding:0 16px 16px;color:var(--muted);font-size:.94rem}
+  footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--border-soft);color:var(--muted-2);font-size:.88rem;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="back-link" href="tools-hub.html" aria-label="Back to OOPS ZONE Tools Hub">← Tools Hub</a>
+    <div class="brand"><strong>OOPS</strong> <span>ZONE</span> · TOOLS</div>
+  </div>
+
+  <header class="hero">
+    <h1>Image <span class="accent">Compressor, Resizer &amp; Converter</span></h1>
+    <p class="lead">Compress, resize, convert, crop, rotate and flip an image — free, with no sign-up and no watermark. Pick one image, choose a tool, and download the result.</p>
+    <div class="badges"><span class="badge"><b>100% Free</b></span><span class="badge">No sign-up</span><span class="badge">JPG · PNG · WebP</span><span class="badge">Nothing uploaded</span></div>
+  </header>
+
+  <main>
+    <div class="card">
+      <h2>1. Choose your image</h2>
+      <label class="drop" id="dropZone" for="fileInput">
+        <strong>Tap to choose an image</strong>
+        or drag and drop it here — JPG, PNG, WebP, GIF or BMP, up to 50 MB
+      </label>
+      <input class="visually-hidden" type="file" id="fileInput" accept="image/*" aria-label="Choose an image file" />
+      <p class="privacy"><strong>Private by design:</strong> your image is processed entirely in your own browser. This page has no server and never uploads, stores or sees your file.</p>
+      <div class="error" id="errorBox" role="alert"></div>
+      <div class="status" id="status" aria-live="polite"></div>
+
+      <div id="workspace" class="hidden">
+        <div class="preview-grid">
+          <figure>
+            <figcaption>Original</figcaption>
+            <div class="preview-box"><img id="originalPreview" alt="Preview of your original image" /></div>
+            <p class="meta" id="originalMeta"></p>
+          </figure>
+          <figure id="resultFigure" class="hidden">
+            <figcaption>Result</figcaption>
+            <div class="preview-box"><img id="resultPreview" alt="Preview of the processed image" /></div>
+            <p class="meta" id="resultMeta"></p>
+            <div class="actions"><a class="btn primary" id="downloadLink" href="#" download>⬇ Download image</a></div>
+          </figure>
+        </div>
+
+        <h2 style="margin-top:24px">2. Choose a tool</h2>
+        <div class="tabs" role="tablist" aria-label="Image tools">
+          <button class="tab" role="tab" id="tab-compress" aria-controls="panel-compress" aria-selected="true" data-tab="compress">Compress</button>
+          <button class="tab" role="tab" id="tab-resize" aria-controls="panel-resize" aria-selected="false" data-tab="resize">Resize</button>
+          <button class="tab" role="tab" id="tab-convert" aria-controls="panel-convert" aria-selected="false" data-tab="convert">Convert</button>
+          <button class="tab" role="tab" id="tab-crop" aria-controls="panel-crop" aria-selected="false" data-tab="crop">Crop</button>
+          <button class="tab" role="tab" id="tab-rotate" aria-controls="panel-rotate" aria-selected="false" data-tab="rotate">Rotate &amp; Flip</button>
+        </div>
+
+        <section class="panel" id="panel-compress" role="tabpanel" aria-labelledby="tab-compress">
+          <h3>Compress image</h3>
+          <p>Make the file smaller while keeping the same dimensions. Lower quality means a smaller file. To shrink a very large photo much more, resize it as well.</p>
+          <div class="controls">
+            <div class="control"><label for="compressQuality">Quality <span class="val" id="compressQualityVal">80%</span></label>
+              <input type="range" id="compressQuality" min="10" max="95" step="1" value="80" /></div>
+            <div class="control"><label for="compressFormat">Save as</label>
+              <select id="compressFormat"><option value="jpg">JPG — best for photos</option><option value="webp">WebP — usually smallest</option></select></div>
+          </div>
+          <p class="note">PNG is not offered here because browsers cannot quality-compress PNG — it often comes out bigger. JPG has no transparency, so transparent areas become white; WebP keeps transparency.</p>
+          <div class="actions"><button class="btn primary" id="compressBtn">Compress image</button></div>
+        </section>
+
+        <section class="panel hidden" id="panel-resize" role="tabpanel" aria-labelledby="tab-resize">
+          <h3>Resize image</h3>
+          <p>Enter a new width or height in pixels, or tap a percentage.</p>
+          <div class="actions" style="margin:0 0 16px">
+            <button class="btn" data-pct="25">25%</button><button class="btn" data-pct="50">50%</button><button class="btn" data-pct="75">75%</button><button class="btn" data-pct="100">Original size</button>
+          </div>
+          <div class="controls">
+            <div class="control"><label for="resizeWidth">Width (pixels)</label><input type="number" id="resizeWidth" min="1" max="16384" inputmode="numeric" /></div>
+            <div class="control"><label for="resizeHeight">Height (pixels)</label><input type="number" id="resizeHeight" min="1" max="16384" inputmode="numeric" /></div>
+            <div class="control"><label class="check" for="keepAspect"><input type="checkbox" id="keepAspect" checked /> Keep aspect ratio (no stretching)</label></div>
+            <div class="control"><label for="resizeFormat">Save as</label>
+              <select id="resizeFormat"><option value="jpg">JPG</option><option value="png">PNG</option><option value="webp">WebP</option></select></div>
+          </div>
+          <div class="actions"><button class="btn primary" id="resizeBtn">Resize image</button></div>
+        </section>
+
+        <section class="panel hidden" id="panel-convert" role="tabpanel" aria-labelledby="tab-convert">
+          <h3>Convert format</h3>
+          <p>Change JPG to PNG, PNG to JPG, or either to WebP — at the same dimensions.</p>
+          <div class="controls">
+            <div class="control"><label for="convertFormat">New format</label>
+              <select id="convertFormat"><option value="jpg">JPG</option><option value="png">PNG</option><option value="webp">WebP</option></select></div>
+            <div class="control"><label for="convertQuality">Quality <span class="val" id="convertQualityVal">90%</span></label>
+              <input type="range" id="convertQuality" min="10" max="100" step="1" value="90" /></div>
+          </div>
+          <p class="note" id="convertNote">JPG has no transparency — transparent areas become white.</p>
+          <div class="actions"><button class="btn primary" id="convertBtn">Convert image</button></div>
+        </section>
+
+        <section class="panel hidden" id="panel-crop" role="tabpanel" aria-labelledby="tab-crop">
+          <h3>Crop image</h3>
+          <p>Use a ready-made shape, or move the sliders — the bright box shows exactly what will be kept. Sliders work well on a phone, with no fiddly dragging.</p>
+          <div class="crop-stage" id="cropStage">
+            <img id="cropPreview" alt="Image with the crop area highlighted" />
+            <div class="crop-box" id="cropBox" aria-hidden="true"></div>
+          </div>
+          <div class="actions" style="margin:0 0 16px">
+            <button class="btn" data-crop="full">Full image</button>
+            <button class="btn" data-crop="1">Square 1:1</button>
+            <button class="btn" data-crop="1.7777778">Wide 16:9</button>
+            <button class="btn" data-crop="0.5625">Tall 9:16</button>
+            <button class="btn" data-crop="0.8">4:5 post</button>
+          </div>
+          <div class="controls">
+            <div class="control"><label for="cropLeft">From left <span class="val" id="cropLeftVal">0%</span></label><input type="range" id="cropLeft" min="0" max="99" step="0.5" value="0" /></div>
+            <div class="control"><label for="cropTop">From top <span class="val" id="cropTopVal">0%</span></label><input type="range" id="cropTop" min="0" max="99" step="0.5" value="0" /></div>
+            <div class="control"><label for="cropWidth">Crop width <span class="val" id="cropWidthVal">100%</span></label><input type="range" id="cropWidth" min="1" max="100" step="0.5" value="100" /></div>
+            <div class="control"><label for="cropHeight">Crop height <span class="val" id="cropHeightVal">100%</span></label><input type="range" id="cropHeight" min="1" max="100" step="0.5" value="100" /></div>
+            <div class="control"><label for="cropFormat">Save as</label>
+              <select id="cropFormat"><option value="jpg">JPG</option><option value="png">PNG</option><option value="webp">WebP</option></select></div>
+          </div>
+          <p class="meta" id="cropMeta" aria-live="polite"></p>
+          <div class="actions"><button class="btn primary" id="cropBtn">Crop image</button></div>
+        </section>
+
+        <section class="panel hidden" id="panel-rotate" role="tabpanel" aria-labelledby="tab-rotate">
+          <h3>Rotate &amp; flip</h3>
+          <p>Straighten a sideways photo, or mirror it left-to-right or top-to-bottom.</p>
+          <div class="controls">
+            <div class="control"><label for="rotation">Rotation</label>
+              <select id="rotation"><option value="0">No rotation</option><option value="90">90° clockwise</option><option value="180">180° (upside down)</option><option value="270">90° anticlockwise</option></select></div>
+            <div class="control"><label for="rotateFormat">Save as</label>
+              <select id="rotateFormat"><option value="jpg">JPG</option><option value="png">PNG</option><option value="webp">WebP</option></select></div>
+            <div class="control"><label class="check" for="flipH"><input type="checkbox" id="flipH" /> Flip left–right (mirror)</label></div>
+            <div class="control"><label class="check" for="flipV"><input type="checkbox" id="flipV" /> Flip top–bottom</label></div>
+          </div>
+          <div class="actions"><button class="btn primary" id="rotateBtn">Rotate / flip image</button></div>
+        </section>
+      </div>
+    </div>
+
+    <section class="info" aria-labelledby="more-h">
+      <h2 id="more-h">More free <span class="accent">OOPS ZONE tools</span></h2>
+      <div class="related">
+        <a href="pdf-tools.html">PDF Tools<span>Merge, split and work with PDF files</span></a>
+        <a href="word-to-pdf.html">Word to PDF<span>Turn a Word document into a PDF</span></a>
+        <a href="tools-hub.html">Tools Hub<span>Every free OOPS ZONE tool in one place</span></a>
+      </div>
+    </section>
+
+    <section class="info" aria-labelledby="howto-h">
+      <h2 id="howto-h">How to <span class="accent">use</span> it</h2>
+      <div class="steps">
+        <div class="step"><span class="num">1</span><h3>Choose an image</h3><p>Tap the box and pick a photo or picture. You will see its preview, dimensions and file size.</p></div>
+        <div class="step"><span class="num">2</span><h3>Pick a tool</h3><p>Compress, Resize, Convert, Crop, or Rotate &amp; Flip — each tool starts from your original image.</p></div>
+        <div class="step"><span class="num">3</span><h3>Check the result</h3><p>The new image appears beside the original with its exact dimensions and size, so you can see what you saved.</p></div>
+        <div class="step"><span class="num">4</span><h3>Download</h3><p>Tap Download image. Not happy? Change a setting and press the tool button again — nothing is uploaded either way.</p></div>
+      </div>
+    </section>
+
+    <section class="info" aria-labelledby="faq-h">
+      <h2 id="faq-h">Frequently asked <span class="accent">questions</span></h2>
+      <details class="faq"><summary>Is my image uploaded to a server?</summary><div class="answer"><p>No. Everything happens in your own browser using its built-in Canvas tools. This page has no server, no account and no API key, so your photo never leaves your phone or computer.</p></div></details>
+      <details class="faq"><summary>Why did my transparent PNG get a white background?</summary><div class="answer"><p>Because JPG cannot store transparency at all. This tool fills transparent areas with white instead of black. Save as PNG or WebP if you need the transparency kept.</p></div></details>
+      <details class="faq"><summary>How do I make a photo much smaller for a form or website?</summary><div class="answer"><p>Resize first — for example to 1200 pixels wide — then compress at about 75–80% quality as JPG. Reducing dimensions usually saves far more than quality alone. Note each tool here starts from the original, so download the resized image and choose it again if you want both steps.</p></div></details>
+      <details class="faq"><summary>Why is the compressed file sometimes bigger?</summary><div class="answer"><p>If the original was already heavily compressed, re-saving it at high quality can add bytes. The result line tells you honestly — lower the quality slider or try WebP.</p></div></details>
+      <details class="faq"><summary>Does it work with HEIC iPhone photos or animated GIFs?</summary><div class="answer"><p>Only if your browser can open them: Safari usually opens HEIC, most other browsers do not, and you will get a clear message rather than a broken file. An animated GIF is treated as a still image (its first frame).</p></div></details>
+      <details class="faq"><summary>Why does my browser say it cannot save WebP?</summary><div class="answer"><p>Some older browsers, especially older Safari versions, can show WebP but cannot create it. This tool checks the actual file it made and tells you, instead of quietly downloading a PNG with a .webp name. Choose JPG or PNG, or use Chrome.</p></div></details>
+      <details class="faq"><summary>Is there a size limit?</summary><div class="answer"><p>Files up to 50 MB. Very large images are limited by your device's memory — if an output would be enormous, the tool asks you to resize it smaller instead of freezing your phone.</p></div></details>
+    </section>
+  </main>
+
+  <footer>
+    <p>Part of <a href="tools-hub.html">OOPS ZONE Tools</a> · <a href="pdf-tools.html">PDF Tools</a> · <a href="word-to-pdf.html">Word to PDF</a></p>
+    <p>Free image tools that run in your browser — your files stay yours.</p>
+  </footer>
+</div>
+
+<script>
+"use strict";
+/* IMAGE_CORE_START */
+var OopsImageCore = (function () {
+  var FORMATS = { jpg: { mime: "image/jpeg", ext: "jpg" }, png: { mime: "image/png", ext: "png" }, webp: { mime: "image/webp", ext: "webp" } };
+  function clamp(n, lo, hi) { return Math.min(hi, Math.max(lo, Number(n) || 0)); }
+  function formatBytes(n) {
+    if (!isFinite(n) || n < 0) return "—";
+    if (n < 1024) return n + " B";
+    var u = ["KB", "MB", "GB"], i = -1;
+    do { n /= 1024; i++; } while (n >= 1024 && i < u.length - 1);
+    return (n >= 100 ? n.toFixed(0) : n.toFixed(1)) + " " + u[i];
+  }
+  function computeResize(ow, oh, tw, th, keepAspect, primary) {
+    tw = Math.round(Number(tw)); th = Math.round(Number(th));
+    if (!keepAspect) {
+      if (!(tw >= 1) || !(th >= 1)) throw new Error("Please enter a width and height of at least 1 pixel.");
+      return { width: tw, height: th };
+    }
+    if (primary === "height" && th >= 1) return { width: Math.max(1, Math.round(ow * th / oh)), height: th };
+    if (tw >= 1) return { width: tw, height: Math.max(1, Math.round(oh * tw / ow)) };
+    if (th >= 1) return { width: Math.max(1, Math.round(ow * th / oh)), height: th };
+    throw new Error("Please enter a new width or height of at least 1 pixel.");
+  }
+  function normalizeCropPercents(r, changed) {
+    r = { left: clamp(r.left, 0, 99), top: clamp(r.top, 0, 99), width: clamp(r.width, 1, 100), height: clamp(r.height, 1, 100) };
+    if (r.left + r.width > 100) { if (changed === "width") r.left = 100 - r.width; else r.width = 100 - r.left; }
+    if (r.top + r.height > 100) { if (changed === "height") r.top = 100 - r.height; else r.height = 100 - r.top; }
+    r.left = clamp(r.left, 0, 99); r.top = clamp(r.top, 0, 99);
+    r.width = clamp(r.width, 1, 100 - r.left); r.height = clamp(r.height, 1, 100 - r.top);
+    return r;
+  }
+  function cropRectPixels(ow, oh, r) {
+    r = normalizeCropPercents(r);
+    var x = Math.min(ow - 1, Math.round(ow * r.left / 100));
+    var y = Math.min(oh - 1, Math.round(oh * r.top / 100));
+    return { x: x, y: y,
+      width: Math.max(1, Math.min(ow - x, Math.round(ow * r.width / 100))),
+      height: Math.max(1, Math.min(oh - y, Math.round(oh * r.height / 100))) };
+  }
+  function centerCropPercents(ow, oh, aspect) {
+    var w, h;
+    if (ow / oh > aspect) { h = oh; w = oh * aspect; } else { w = ow; h = ow / aspect; }
+    return normalizeCropPercents({ left: (ow - w) / 2 / ow * 100, top: (oh - h) / 2 / oh * 100, width: w / ow * 100, height: h / oh * 100 });
+  }
+  function rotatedDimensions(w, h, deg) {
+    deg = ((Math.round(Number(deg) || 0) % 360) + 360) % 360;
+    return (deg === 90 || deg === 270) ? { width: h, height: w } : { width: w, height: h };
+  }
+  function validateOutputSize(w, h) {
+    if (!(w >= 1) || !(h >= 1)) throw new Error("That size is not valid. Please enter at least 1 pixel.");
+    if (w > 16384 || h > 16384 || w * h > 80000000)
+      throw new Error("That output (" + w + " × " + h + ") is too large for a browser to create safely. Please resize it smaller first.");
+    return true;
+  }
+  function outputFilename(original, suffix, format) {
+    var base = String(original || "image").replace(/\.[^.]*$/, "").replace(/[^\w\- ]+/g, "").trim().replace(/\s+/g, "-") || "image";
+    return base + "-" + suffix + "." + FORMATS[format].ext;
+  }
+  /* Draw source (an image with width/height) onto a fresh canvas.
+     opts: rect {x,y,width,height} in source pixels, width/height of the
+     unrotated output, rotation (0/90/180/270), flipH, flipV, background. */
+  function renderImage(source, opts, createCanvas) {
+    var rect = opts.rect || { x: 0, y: 0, width: source.naturalWidth || source.width, height: source.naturalHeight || source.height };
+    var w = Math.round(opts.width || rect.width), h = Math.round(opts.height || rect.height);
+    var deg = ((Math.round(Number(opts.rotation) || 0) % 360) + 360) % 360;
+    var out = rotatedDimensions(w, h, deg);
+    validateOutputSize(out.width, out.height);
+    var canvas = createCanvas(out.width, out.height);
+    var ctx = canvas.getContext("2d");
+    if (!ctx) throw new Error("Your browser could not create an image canvas. Please try a smaller image.");
+    if (opts.background) { ctx.fillStyle = opts.background; ctx.fillRect(0, 0, out.width, out.height); }
+    ctx.imageSmoothingEnabled = true;
+    if ("imageSmoothingQuality" in ctx) ctx.imageSmoothingQuality = "high";
+    ctx.translate(out.width / 2, out.height / 2);
+    ctx.rotate(deg * Math.PI / 180);
+    ctx.scale(opts.flipH ? -1 : 1, opts.flipV ? -1 : 1);
+    ctx.drawImage(source, rect.x, rect.y, rect.width, rect.height, -w / 2, -h / 2, w, h);
+    return canvas;
+  }
+  return { FORMATS: FORMATS, clamp: clamp, formatBytes: formatBytes, computeResize: computeResize,
+    normalizeCropPercents: normalizeCropPercents, cropRectPixels: cropRectPixels,
+    centerCropPercents: centerCropPercents, rotatedDimensions: rotatedDimensions,
+    validateOutputSize: validateOutputSize, outputFilename: outputFilename, renderImage: renderImage };
+})();
+/* IMAGE_CORE_END */
+
+(function () {
+  var C = OopsImageCore;
+  var $ = function (id) { return document.getElementById(id); };
+  var state = { img: null, file: null, url: null, resultUrl: null, width: 0, height: 0, primary: "width", busy: false };
+  var MAX_FILE = 50 * 1024 * 1024;
+
+  function showError(msg) { var e = $("errorBox"); e.textContent = msg; e.classList.add("show"); }
+  function clearError() { $("errorBox").classList.remove("show"); $("errorBox").textContent = ""; }
+  function setStatus(html) { $("status").innerHTML = html || ""; }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+
+  /* Tabs */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
+  tabs.forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      tabs.forEach(function (t) {
+        var on = t === tab;
+        t.setAttribute("aria-selected", on ? "true" : "false");
+        $("panel-" + t.dataset.tab).classList.toggle("hidden", !on);
+      });
+      if (tab.dataset.tab === "crop") updateCrop();
+    });
+  });
+
+  /* Loading an image */
+  function loadFile(file) {
+    clearError();
+    if (!file) return;
+    if (file.size > MAX_FILE) { showError("That file is " + C.formatBytes(file.size) + " — this free tool accepts images up to 50 MB."); return; }
+    if (file.type && file.type.indexOf("image/") !== 0) { showError("That does not look like an image file. Please choose a JPG, PNG, WebP, GIF or BMP image."); return; }
+    setStatus("<strong>Opening your image…</strong>");
+    var url = URL.createObjectURL(file);
+    var img = new Image();
+    img.onload = function () {
+      var w = img.naturalWidth, h = img.naturalHeight;
+      if (!w || !h) { URL.revokeObjectURL(url); setStatus(""); showError("This image has no readable dimensions. Please try another file."); return; }
+      if (w * h > 100000000) { URL.revokeObjectURL(url); setStatus(""); showError("That image is " + w + " × " + h + " — too large to open safely in a browser. Please use a smaller copy."); return; }
+      if (state.url) URL.revokeObjectURL(state.url);
+      if (state.resultUrl) { URL.revokeObjectURL(state.resultUrl); state.resultUrl = null; }
+      state.img = img; state.file = file; state.url = url; state.width = w; state.height = h; state.primary = "width";
+      $("originalPreview").src = url;
+      $("cropPreview").src = url;
+      $("originalMeta").innerHTML = "<strong>" + esc(file.name) + "</strong><br>" + w + " × " + h + " pixels · " + C.formatBytes(file.size);
+      $("resultFigure").classList.add("hidden");
+      $("workspace").classList.remove("hidden");
+      $("resizeWidth").value = w; $("resizeHeight").value = h;
+      var fmt = /png|gif|bmp|svg/i.test(file.type) ? "png" : (/webp/i.test(file.type) ? "webp" : "jpg");
+      ["resizeFormat", "cropFormat", "rotateFormat"].forEach(function (id) { $(id).value = fmt; });
+      $("convertFormat").value = fmt === "jpg" ? "png" : "jpg";
+      syncConvertNote();
+      setCrop({ left: 0, top: 0, width: 100, height: 100 });
+      setStatus("<strong>Ready.</strong> Choose a tool below.");
+    };
+    img.onerror = function () {
+      URL.revokeObjectURL(url); setStatus("");
+      showError("Your browser could not open that image. HEIC photos only open in Safari — please try a JPG, PNG or WebP copy.");
+    };
+    img.src = url;
+  }
+  $("fileInput").addEventListener("change", function (e) { loadFile(e.target.files && e.target.files[0]); e.target.value = ""; });
+  var dz = $("dropZone");
+  ["dragenter", "dragover"].forEach(function (ev) { dz.addEventListener(ev, function (e) { e.preventDefault(); dz.classList.add("over"); }); });
+  ["dragleave", "drop"].forEach(function (ev) { dz.addEventListener(ev, function (e) { e.preventDefault(); dz.classList.remove("over"); }); });
+  dz.addEventListener("drop", function (e) { var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]; loadFile(f); });
+
+  /* Shared processing */
+  function canvasToBlob(canvas, mime, quality) {
+    return new Promise(function (resolve, reject) {
+      if (!canvas.toBlob) { reject(new Error("This browser is too old to save images. Please try Chrome, Edge or a recent Safari.")); return; }
+      canvas.toBlob(function (b) { b ? resolve(b) : reject(new Error("The browser could not create that image — it may be too large for this device. Please resize it smaller.")); }, mime, quality);
+    });
+  }
+  function process(btn, suffix, format, quality, opts, doneText) {
+    if (!state.img || state.busy) return;
+    clearError(); state.busy = true;
+    var old = btn.textContent; btn.disabled = true; btn.textContent = "Working…";
+    setStatus("<strong>Working in your browser…</strong>");
+    // Let the loading state paint before the (sometimes slow) canvas work.
+    setTimeout(function () {
+      var canvas;
+      try {
+        opts.background = format === "jpg" ? "#ffffff" : null;
+        canvas = C.renderImage(state.img, opts, function (w, h) { var c = document.createElement("canvas"); c.width = w; c.height = h; return c; });
+      } catch (err) { finish(); showError(err.message); setStatus(""); return; }
+      canvasToBlob(canvas, C.FORMATS[format].mime, format === "png" ? undefined : quality).then(function (blob) {
+        finish();
+        if (blob.type && blob.type !== C.FORMATS[format].mime) {
+          showError("This browser cannot save " + format.toUpperCase() + " images (it produced " + blob.type + " instead), so no file was made. Please choose JPG or PNG, or open this page in Chrome.");
+          setStatus(""); return;
+        }
+        if (state.resultUrl) URL.revokeObjectURL(state.resultUrl);
+        state.resultUrl = URL.createObjectURL(blob);
+        var name = C.outputFilename(state.file.name, suffix, format);
+        $("resultPreview").src = state.resultUrl;
+        var diff = state.file.size ? Math.round((1 - blob.size / state.file.size) * 100) : 0;
+        var sizeNote = diff > 0 ? " · <strong>" + diff + "% smaller</strong> than the original"
+          : (diff < 0 ? " · " + Math.abs(diff) + "% larger than the original" : " · same size as the original");
+        $("resultMeta").innerHTML = "<strong>" + esc(name) + "</strong><br>" + canvas.width + " × " + canvas.height + " pixels · " + C.formatBytes(blob.size) + sizeNote;
+        var dl = $("downloadLink"); dl.href = state.resultUrl; dl.setAttribute("download", name);
+        $("resultFigure").classList.remove("hidden");
+        setStatus("<strong>Done — " + doneText + ".</strong> Check the result above, then download it.");
+        $("resultFigure").scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }, function (err) { finish(); showError(err.message); setStatus(""); });
+      function finish() { state.busy = false; btn.disabled = false; btn.textContent = old; }
+    }, 30);
+  }
+  function guard(fn) { return function () { try { clearError(); fn.call(this); } catch (e) { showError(e.message); } }; }
+
+  /* Compress */
+  $("compressQuality").addEventListener("input", function () { $("compressQualityVal").textContent = this.value + "%"; });
+  $("compressBtn").addEventListener("click", guard(function () {
+    process(this, "compressed", $("compressFormat").value, Number($("compressQuality").value) / 100, {}, "image compressed");
+  }));
+
+  /* Resize */
+  function syncResize(changed) {
+    state.primary = changed;
+    if (!$("keepAspect").checked || !state.width) return;
+    try {
+      var d = C.computeResize(state.width, state.height, $("resizeWidth").value, $("resizeHeight").value, true, changed);
+      if (changed === "width") $("resizeHeight").value = d.height; else $("resizeWidth").value = d.width;
+    } catch (e) { /* field still being typed */ }
+  }
+  $("resizeWidth").addEventListener("input", function () { syncResize("width"); });
+  $("resizeHeight").addEventListener("input", function () { syncResize("height"); });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-pct]"), function (b) {
+    b.addEventListener("click", function () {
+      if (!state.width) return;
+      var p = Number(b.dataset.pct) / 100;
+      $("resizeWidth").value = Math.max(1, Math.round(state.width * p));
+      $("resizeHeight").value = Math.max(1, Math.round(state.height * p));
+      state.primary = "width";
+    });
+  });
+  $("resizeBtn").addEventListener("click", guard(function () {
+    var d = C.computeResize(state.width, state.height, $("resizeWidth").value, $("resizeHeight").value, $("keepAspect").checked, state.primary);
+    process(this, "resized", $("resizeFormat").value, 0.9, { width: d.width, height: d.height }, "resized to " + d.width + " × " + d.height);
+  }));
+
+  /* Convert */
+  function syncConvertNote() {
+    var f = $("convertFormat").value;
+    $("convertQuality").disabled = f === "png";
+    $("convertNote").textContent = f === "jpg" ? "JPG has no transparency — transparent areas become white."
+      : f === "png" ? "PNG is lossless and keeps transparency, so there is no quality setting — the file may be larger."
+      : "WebP keeps transparency and is usually the smallest. A few older browsers cannot create it; you will be told if so.";
+  }
+  $("convertFormat").addEventListener("change", syncConvertNote);
+  $("convertQuality").addEventListener("input", function () { $("convertQualityVal").textContent = this.value + "%"; });
+  $("convertBtn").addEventListener("click", guard(function () {
+    process(this, "converted", $("convertFormat").value, Number($("convertQuality").value) / 100, {}, "converted to " + $("convertFormat").value.toUpperCase());
+  }));
+
+  /* Crop */
+  var cropIds = { left: "cropLeft", top: "cropTop", width: "cropWidth", height: "cropHeight" };
+  function readCrop() { var r = {}; Object.keys(cropIds).forEach(function (k) { r[k] = Number($(cropIds[k]).value); }); return r; }
+  function setCrop(r) { Object.keys(cropIds).forEach(function (k) { $(cropIds[k]).value = r[k]; }); updateCrop(); }
+  function updateCrop(changed) {
+    if (!state.width) return;
+    var r = C.normalizeCropPercents(readCrop(), changed);
+    Object.keys(cropIds).forEach(function (k) {
+      $(cropIds[k]).value = r[k];
+      $(cropIds[k] + "Val").textContent = (Math.round(r[k] * 10) / 10) + "%";
+    });
+    var box = $("cropBox");
+    box.style.left = r.left + "%"; box.style.top = r.top + "%";
+    box.style.width = r.width + "%"; box.style.height = r.height + "%";
+    var px = C.cropRectPixels(state.width, state.height, r);
+    $("cropMeta").innerHTML = "Crop keeps <strong>" + px.width + " × " + px.height + " pixels</strong>, starting at " + px.x + ", " + px.y + ".";
+  }
+  Object.keys(cropIds).forEach(function (k) {
+    $(cropIds[k]).addEventListener("input", function () { updateCrop(k); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-crop]"), function (b) {
+    b.addEventListener("click", function () {
+      if (!state.width) return;
+      if (b.dataset.crop === "full") setCrop({ left: 0, top: 0, width: 100, height: 100 });
+      else setCrop(C.centerCropPercents(state.width, state.height, Number(b.dataset.crop)));
+    });
+  });
+  $("cropBtn").addEventListener("click", guard(function () {
+    var px = C.cropRectPixels(state.width, state.height, readCrop());
+    process(this, "cropped", $("cropFormat").value, 0.92, { rect: px, width: px.width, height: px.height }, "cropped to " + px.width + " × " + px.height);
+  }));
+
+  /* Rotate & flip */
+  $("rotateBtn").addEventListener("click", guard(function () {
+    var deg = Number($("rotation").value), fh = $("flipH").checked, fv = $("flipV").checked;
+    if (!deg && !fh && !fv) throw new Error("Please choose a rotation, or tick a flip box, first.");
+    process(this, "rotated", $("rotateFormat").value, 0.92, { rotation: deg, flipH: fh, flipV: fv }, "image " + (deg ? "rotated " + deg + "°" : "flipped"));
+  }));
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="PDF Tools Online Free — merge PDFs, split PDF pages, rotate PDF, convert JPG and PNG images to PDF, and convert PDF to JPG. Free in your browser, no sign-up, no upload.">
+<meta name="keywords" content="merge PDF online free, split PDF, rotate PDF, JPG to PDF, PDF to JPG, PDF tools, OOPS ZONE tools">
+<meta property="og:title" content="PDF Tools Online Free — OOPS ZONE Tools">
+<meta property="og:description" content="Merge, split, rotate and convert PDFs free in your browser. Your files are never uploaded.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<title>PDF Tools Online Free — Merge, Split, Rotate, PDF to JPG — OOPS ZONE Tools</title>
+<style>
+:root{--bg:#0f172a;--bg2:#0b1120;--panel:#1e293b;--panel2:#162032;--border:#334155;--soft:#263449;--text:#f8fafc;--muted:#cbd5e1;--muted2:#94a3b8;--purple:#7c3aed;--ph:#6d28d9;--ps:#a78bfa;--red:#f87171;--green:#22c55e}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6}
+a{color:var(--ps)}:focus-visible{outline:3px solid var(--ps);outline-offset:2px;border-radius:6px}
+.wrap{max-width:880px;margin:0 auto;padding:0 16px 48px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0 6px;flex-wrap:wrap}
+.back{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;background:var(--panel);border:1px solid var(--border);border-radius:999px;color:var(--text);text-decoration:none;font-size:.9rem;font-weight:600}
+.brand{font-weight:800;letter-spacing:.04em;font-size:.85rem;color:var(--muted)}.brand span{color:var(--ps)}
+.hero{padding:22px 0 8px}.hero h1{margin:0 0 10px;font-size:clamp(1.7rem,5.5vw,2.6rem);line-height:1.15;font-weight:800}
+.accent{color:var(--ps)}.lead{margin:0;color:var(--muted);max-width:660px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.badge{font-size:.8rem;font-weight:600;color:var(--muted);background:var(--panel2);border:1px solid var(--soft);padding:6px 12px;border-radius:999px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 0}
+.tab{min-height:44px;padding:10px 14px;border:1px solid var(--border);background:var(--panel2);color:var(--text);border-radius:999px;font:600 .92rem inherit;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--purple);border-color:var(--purple);color:#fff}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:20px;margin-top:14px}
+.card h2{margin:0 0 6px;font-size:1.25rem}.hint{color:var(--muted);font-size:.92rem;margin:0 0 16px}
+[hidden]{display:none!important}
+label.fl{display:block;font-weight:700;font-size:.94rem;margin:16px 0 7px}
+input[type=text],select{width:100%;background:var(--bg2);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:11px 12px;font:inherit;min-height:44px}
+input[type=file]{width:100%;background:var(--bg2);color:var(--text);border:1px dashed var(--ps);border-radius:12px;padding:16px;font:inherit;min-height:44px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--border);background:var(--panel2);color:var(--text);border-radius:10px;padding:10px 16px;font:600 .95rem inherit;cursor:pointer;min-height:44px;text-decoration:none}
+.btn:hover{border-color:var(--ps)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.primary{background:var(--purple);border-color:var(--purple);color:#fff;font-size:1.02rem;padding:12px 24px;margin-top:18px}.primary:hover{background:var(--ph)}
+.small{min-height:40px;padding:6px 11px;font-size:.86rem}
+ul.files{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+ul.files li{display:flex;align-items:center;gap:8px;background:var(--panel2);border:1px solid var(--soft);border-radius:10px;padding:9px 11px;min-width:0}
+.fname{flex:1;min-width:0;overflow-wrap:anywhere;font-size:.92rem}.fsize{color:var(--muted2);font-size:.82rem;white-space:nowrap}
+.status{margin-top:14px;color:var(--muted);font-size:.93rem;min-height:24px;overflow-wrap:anywhere}.status.err{color:#fecaca}.status.ok{color:#86efac}
+.results{display:grid;gap:10px;margin-top:14px}
+@media(min-width:640px){.results{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}}
+.result{background:var(--panel2);border:1px solid var(--soft);border-radius:12px;padding:12px;min-width:0}
+.result img{width:100%;height:auto;border-radius:8px;background:#fff;display:block;margin-bottom:10px}
+.result p{margin:0 0 9px;font-size:.88rem;color:var(--muted);overflow-wrap:anywhere}
+.info{margin-top:40px}.info h2{font-size:1.4rem;margin:0 0 14px}
+.steps{display:grid;gap:12px;grid-template-columns:1fr}.step{background:var(--panel);border:1px solid var(--soft);border-radius:12px;padding:16px}
+.step h3{margin:0 0 5px;font-size:1rem}.step p{margin:0;color:var(--muted);font-size:.92rem}
+details.faq{background:var(--panel);border:1px solid var(--soft);border-radius:12px;margin-bottom:10px}
+details.faq summary{cursor:pointer;padding:14px 16px;font-weight:700;min-height:44px}
+details.faq .a{padding:0 16px 16px;color:var(--muted);font-size:.94rem}
+.related{display:flex;flex-wrap:wrap;gap:10px}footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--soft);color:var(--muted2);font-size:.88rem;text-align:center}
+table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--soft);overflow-wrap:anywhere}th{color:var(--muted);width:38%}
+</style>
+</head>
+<body><div class="wrap">
+<div class="topbar"><a class="back" href="tools-hub.html">← Tools Hub</a><div class="brand"><strong>OOPS</strong> <span>ZONE</span> · TOOLS</div></div>
+<header class="hero">
+<h1>PDF <span class="accent">Tools</span> Online Free</h1>
+<p class="lead">Merge PDFs, split pages, rotate pages, turn JPG/PNG images into a PDF, or turn PDF pages into JPG pictures — all in one place.</p>
+<div class="badges"><span class="badge"><b>100% Free</b></span><span class="badge">No sign-up</span><span class="badge">🔒 Files never leave your device</span><span class="badge">Mobile &amp; desktop</span></div>
+<p class="hint" style="margin-top:14px"><strong>Private by design:</strong> every file is processed inside your own browser. This page has no server and uploads nothing.</p>
+</header>
+<main>
+<div class="tabs" role="tablist" aria-label="PDF tools" id="tabs"></div>
+
+<section class="card" role="tabpanel" id="panel-merge" aria-labelledby="tab-merge">
+<h2>Merge PDFs</h2><p class="hint">Choose two or more PDFs, put them in the order you want, then download one combined PDF.</p>
+<label class="fl" for="mergeFiles">PDF files</label><input type="file" id="mergeFiles" accept="application/pdf,.pdf" multiple>
+<ul class="files" id="mergeList"></ul>
+<button class="btn primary" id="mergeBtn">Merge &amp; download</button><div class="status" id="mergeStatus" role="status" aria-live="polite"></div>
+</section>
+
+<section class="card" role="tabpanel" id="panel-split" aria-labelledby="tab-split" hidden>
+<h2>Split PDF</h2><p class="hint">Extract pages you choose (for example <b>1-3, 5, 8-10</b>), or make a separate PDF for every page.</p>
+<label class="fl" for="splitFile">PDF file</label><input type="file" id="splitFile" accept="application/pdf,.pdf">
+<label class="fl" for="splitMode">What do you want?</label>
+<select id="splitMode"><option value="extract">Extract selected pages into one PDF</option><option value="each">Every page as a separate PDF</option></select>
+<div id="splitPagesWrap"><label class="fl" for="splitPages">Pages (for example 1-3, 5)</label><input type="text" id="splitPages" inputmode="text" placeholder="1-3, 5"></div>
+<button class="btn primary" id="splitBtn">Split PDF</button><div class="status" id="splitStatus" role="status" aria-live="polite"></div><div class="results" id="splitResults"></div>
+</section>
+
+<section class="card" role="tabpanel" id="panel-rotate" aria-labelledby="tab-rotate" hidden>
+<h2>Rotate PDF pages</h2><p class="hint">Fix sideways or upside-down pages. Leave the pages box empty to rotate every page.</p>
+<label class="fl" for="rotateFile">PDF file</label><input type="file" id="rotateFile" accept="application/pdf,.pdf">
+<label class="fl" for="rotateAngle">Turn</label>
+<select id="rotateAngle"><option value="90">90° clockwise (right)</option><option value="270">90° anticlockwise (left)</option><option value="180">180° (upside down)</option></select>
+<label class="fl" for="rotatePages">Only these pages (optional, e.g. 2, 4-6)</label><input type="text" id="rotatePages" placeholder="All pages">
+<button class="btn primary" id="rotateBtn">Rotate &amp; download</button><div class="status" id="rotateStatus" role="status" aria-live="polite"></div>
+</section>
+
+<section class="card" role="tabpanel" id="panel-images" aria-labelledby="tab-images" hidden>
+<h2>JPG / PNG images to PDF</h2><p class="hint">One image per page, fitted neatly to A4 with a small margin. Reorder them before you convert.</p>
+<label class="fl" for="imageFiles">JPG or PNG images</label><input type="file" id="imageFiles" accept="image/jpeg,image/png,.jpg,.jpeg,.png" multiple>
+<ul class="files" id="imageList"></ul>
+<button class="btn primary" id="imagesBtn">Make PDF &amp; download</button><div class="status" id="imagesStatus" role="status" aria-live="polite"></div>
+</section>
+
+<section class="card" role="tabpanel" id="panel-jpg" aria-labelledby="tab-jpg" hidden>
+<h2>PDF to JPG</h2><p class="hint">Each page becomes a JPG picture you can download. Higher quality makes larger, sharper images and takes a little longer.</p>
+<label class="fl" for="jpgFile">PDF file</label><input type="file" id="jpgFile" accept="application/pdf,.pdf">
+<label class="fl" for="jpgScale">Image quality</label>
+<select id="jpgScale"><option value="1.5">Normal</option><option value="2" selected>High (recommended)</option><option value="3">Very high</option></select>
+<button class="btn primary" id="jpgBtn">Convert pages to JPG</button><div class="status" id="jpgStatus" role="status" aria-live="polite"></div><div class="results" id="jpgResults"></div>
+</section>
+
+<section class="card" role="tabpanel" id="panel-info" aria-labelledby="tab-info" hidden>
+<h2>PDF page count &amp; info</h2><p class="hint">See the number of pages, page size and document details without changing the file.</p>
+<label class="fl" for="infoFile">PDF file</label><input type="file" id="infoFile" accept="application/pdf,.pdf">
+<button class="btn primary" id="infoBtn">Show PDF info</button><div class="status" id="infoStatus" role="status" aria-live="polite"></div><div id="infoResults"></div>
+</section>
+
+<section class="info"><h2>How to <span class="accent">use</span> it</h2><div class="steps">
+<div class="step"><h3>1. Pick a tool</h3><p>Tap Merge, Split, Rotate, Images to PDF, PDF to JPG or PDF Info at the top.</p></div>
+<div class="step"><h3>2. Choose your file</h3><p>Select a PDF or images from your phone or computer. Nothing is uploaded.</p></div>
+<div class="step"><h3>3. Set the pages or order</h3><p>Use ↑ ↓ to reorder files, or type pages like 1-3, 5 where a tool asks for them.</p></div>
+<div class="step"><h3>4. Download</h3><p>Press the purple button. Your new file downloads straight from your browser.</p></div>
+</div></section>
+
+<section class="info"><h2>More free <span class="accent">tools</span></h2><div class="related">
+<a class="btn" href="word-to-pdf.html">Word to PDF</a><a class="btn" href="image-tools.html">Image Tools</a><a class="btn" href="tools-hub.html">All OOPS ZONE Tools</a>
+</div></section>
+
+<section class="info"><h2>Frequently asked <span class="accent">questions</span></h2>
+<details class="faq"><summary>Are my PDFs uploaded anywhere?</summary><div class="a"><p>No. All processing happens inside your browser on your own device, using the free open-source pdf-lib and PDF.js libraries. This page has no server to upload to.</p></div></details>
+<details class="faq"><summary>Is it really free?</summary><div class="a"><p>Yes — no sign-up, no watermark, no page limit set by us. Very large files depend only on your device's memory, so a huge scanned PDF may be slow on an older phone.</p></div></details>
+<details class="faq"><summary>What about password-protected PDFs?</summary><div class="a"><p>They cannot be processed here, and this tool never tries to bypass a password. Open the PDF with its password in your PDF app and save an unprotected copy first — only for files you have the right to use.</p></div></details>
+<details class="faq"><summary>Why is there no Compress PDF button?</summary><div class="a"><p>Honest answer: re-saving a PDF in the browser often does not make it smaller, especially for scanned documents. Rather than promise compression that may not work, we left it out. Splitting out only the pages you need usually helps most.</p></div></details>
+<details class="faq"><summary>Which image types can become a PDF?</summary><div class="a"><p>JPG and PNG. For other formats, convert the picture first with our <a href="image-tools.html">Image Tools</a>.</p></div></details>
+<details class="faq"><summary>Will PDF to JPG keep text selectable?</summary><div class="a"><p>No — a JPG is a picture of the page, so the text cannot be selected or searched. Keep the original PDF if you need selectable text.</p></div></details>
+</section>
+</main>
+<footer><p>Part of <a href="tools-hub.html">OOPS ZONE Tools</a> · More free tools on the <a href="https://oopszone.blogspot.com/">OOPS ZONE blog</a>.</p></footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+"use strict";
+if (window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+const $ = id => document.getElementById(id);
+
+/* CORE_START — pure pdf-lib logic, also exercised by the Node test harness */
+function parsePageSpec(spec, total) {
+  const out = [], seen = new Set();
+  for (const raw of String(spec).split(",")) {
+    const part = raw.trim(); if (!part) continue;
+    const m = part.match(/^(\d+)\s*(?:-\s*(\d+))?$/);
+    if (!m) throw new Error('I could not understand "' + part + '". Use pages like 1-3, 5.');
+    let a = +m[1], b = m[2] ? +m[2] : a;
+    if (a > b) [a, b] = [b, a];
+    if (a < 1 || b > total) throw new Error("This PDF has " + total + " page" + (total===1?"":"s") + ", so page " + (a<1?a:b) + " is outside it.");
+    for (let p = a; p <= b; p++) if (!seen.has(p-1)) { seen.add(p-1); out.push(p-1); }
+  }
+  if (!out.length) throw new Error("Please type at least one page, for example 1-3, 5.");
+  return out;
+}
+async function loadPdf(bytes) { return PDFLib.PDFDocument.load(bytes); } // no ignoreEncryption: encrypted PDFs throw
+async function mergePdfBytes(list) {
+  const out = await PDFLib.PDFDocument.create();
+  for (const bytes of list) {
+    const src = await loadPdf(bytes);
+    (await out.copyPages(src, src.getPageIndices())).forEach(p => out.addPage(p));
+  }
+  return out.save();
+}
+async function extractPdfBytes(bytes, indices) {
+  const src = await loadPdf(bytes), out = await PDFLib.PDFDocument.create();
+  (await out.copyPages(src, indices)).forEach(p => out.addPage(p));
+  return out.save();
+}
+async function rotatePdfBytes(bytes, angle, indices) {
+  const doc = await loadPdf(bytes);
+  const targets = indices && indices.length ? indices : doc.getPageIndices();
+  targets.forEach(i => { const p = doc.getPage(i); p.setRotation(PDFLib.degrees(((p.getRotation().angle + angle) % 360 + 360) % 360)); });
+  return doc.save();
+}
+async function imagesToPdfBytes(images) { // [{bytes, type:'jpg'|'png'}], A4 portrait/landscape per image
+  const doc = await PDFLib.PDFDocument.create();
+  for (const im of images) {
+    const img = im.type === "png" ? await doc.embedPng(im.bytes) : await doc.embedJpg(im.bytes);
+    const landscape = img.width > img.height, W = landscape ? 841.89 : 595.28, H = landscape ? 595.28 : 841.89, M = 28;
+    const s = Math.min((W - 2*M) / img.width, (H - 2*M) / img.height);
+    const w = img.width * s, h = img.height * s;
+    doc.addPage([W, H]).drawImage(img, { x: (W-w)/2, y: (H-h)/2, width: w, height: h });
+  }
+  return doc.save();
+}
+/* CORE_END */
+
+const TABS = [["merge","Merge PDFs"],["split","Split PDF"],["rotate","Rotate"],["images","Images to PDF"],["jpg","PDF to JPG"],["info","PDF Info"]];
+TABS.forEach(([id,label],i) => {
+  const b = document.createElement("button");
+  b.className="tab"; b.id="tab-"+id; b.type="button"; b.textContent=label; b.setAttribute("role","tab"); b.setAttribute("aria-selected", i===0 ? "true":"false"); b.setAttribute("aria-controls","panel-"+id);
+  b.onclick = () => TABS.forEach(([x]) => { $("panel-"+x).hidden = x!==id; $("tab-"+x).setAttribute("aria-selected", x===id ? "true":"false"); });
+  $("tabs").appendChild(b);
+});
+
+function setStatus(id, msg, kind) { const e=$(id); e.textContent=msg; e.className="status"+(kind?" "+kind:""); }
+function friendly(e) {
+  const m = String(e && e.message || e);
+  if (/encrypt|password/i.test(m)) return "This PDF is password-protected or encrypted, so it cannot be processed here. Save an unprotected copy with its password first.";
+  if (/Failed to parse|Invalid|No PDF header|Missing PDF/i.test(m)) return "That file does not look like a valid PDF. Please choose the PDF again.";
+  return m;
+}
+function needLibs() { if (!window.PDFLib) throw new Error("The PDF library did not load. Check your internet connection and refresh the page."); }
+function download(bytesOrBlob, name, type) {
+  const blob = bytesOrBlob instanceof Blob ? bytesOrBlob : new Blob([bytesOrBlob], {type: type||"application/pdf"});
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+const base = n => n.replace(/\.[^.]+$/,"").replace(/[^\w\- ]+/g,"").trim() || "document";
+const fmt = n => n < 1048576 ? Math.max(1,Math.round(n/1024))+" KB" : (n/1048576).toFixed(1)+" MB";
+async function busy(btnId, statusId, label, fn) {
+  const b=$(btnId); b.disabled=true; setStatus(statusId, label);
+  try { await fn(); } catch(e) { setStatus(statusId, friendly(e), "err"); } finally { b.disabled=false; }
+}
+
+/* Reorderable file lists (merge + images) */
+function fileList(inputId, listId) {
+  let files = [];
+  function render() {
+    const ul=$(listId); ul.innerHTML="";
+    files.forEach((f,i) => {
+      const li=document.createElement("li");
+      li.innerHTML = '<span class="fname"></span><span class="fsize"></span>';
+      li.querySelector(".fname").textContent = (i+1)+". "+f.name; li.querySelector(".fsize").textContent = fmt(f.size);
+      [["↑","Move up",-1],["↓","Move down",1]].forEach(([t,lab,d]) => {
+        const b=document.createElement("button"); b.type="button"; b.className="btn small"; b.textContent=t; b.setAttribute("aria-label", lab+" "+f.name);
+        b.disabled = (i+d<0 || i+d>=files.length);
+        b.onclick=()=>{ [files[i],files[i+d]]=[files[i+d],files[i]]; render(); }; li.appendChild(b);
+      });
+      const x=document.createElement("button"); x.type="button"; x.className="btn small"; x.textContent="✕"; x.setAttribute("aria-label","Remove "+f.name);
+      x.onclick=()=>{ files.splice(i,1); render(); }; li.appendChild(x); ul.appendChild(li);
+    });
+  }
+  $(inputId).addEventListener("change", e => { files = files.concat([...e.target.files]); e.target.value=""; render(); });
+  return () => files;
+}
+const mergeFiles = fileList("mergeFiles","mergeList"), imageFiles = fileList("imageFiles","imageList");
+
+$("mergeBtn").onclick = () => busy("mergeBtn","mergeStatus","Merging… please wait.", async () => {
+  needLibs(); const fs = mergeFiles();
+  if (fs.length < 2) throw new Error("Please choose at least two PDF files to merge.");
+  const bytes = []; for (const f of fs) bytes.push(new Uint8Array(await f.arrayBuffer()));
+  const out = await mergePdfBytes(bytes);
+  const pages = (await PDFLib.PDFDocument.load(out)).getPageCount();
+  download(out, "merged-" + base(fs[0].name) + ".pdf");
+  setStatus("mergeStatus", "Done ✓ " + fs.length + " PDFs merged into " + pages + " pages (" + fmt(out.length) + ").", "ok");
+});
+
+$("splitMode").onchange = () => { $("splitPagesWrap").hidden = $("splitMode").value === "each"; };
+$("splitBtn").onclick = () => busy("splitBtn","splitStatus","Splitting… please wait.", async () => {
+  needLibs(); const f = $("splitFile").files[0]; if (!f) throw new Error("Please choose a PDF file first.");
+  $("splitResults").innerHTML="";
+  const bytes = new Uint8Array(await f.arrayBuffer()), total = (await loadPdf(bytes)).getPageCount();
+  if ($("splitMode").value === "extract") {
+    const idx = parsePageSpec($("splitPages").value, total);
+    const out = await extractPdfBytes(bytes, idx);
+    download(out, base(f.name) + "-pages-" + idx.map(i=>i+1).join("-").slice(0,60) + ".pdf");
+    setStatus("splitStatus", "Done ✓ Extracted " + idx.length + " of " + total + " pages (" + fmt(out.length) + ").", "ok");
+  } else {
+    for (let i=0;i<total;i++) {
+      setStatus("splitStatus", "Making page " + (i+1) + " of " + total + "…");
+      const out = await extractPdfBytes(bytes, [i]);
+      const d=document.createElement("div"); d.className="result";
+      const p=document.createElement("p"); p.textContent = "Page " + (i+1) + " · " + fmt(out.length);
+      const a=document.createElement("a"); a.className="btn small"; a.textContent="Download page "+(i+1);
+      a.href=URL.createObjectURL(new Blob([out],{type:"application/pdf"})); a.download=base(f.name)+"-page-"+(i+1)+".pdf";
+      d.append(p,a); $("splitResults").appendChild(d);
+    }
+    setStatus("splitStatus", "Done ✓ " + total + " separate PDFs ready below — tap each one to download.", "ok");
+  }
+});
+
+$("rotateBtn").onclick = () => busy("rotateBtn","rotateStatus","Rotating… please wait.", async () => {
+  needLibs(); const f=$("rotateFile").files[0]; if (!f) throw new Error("Please choose a PDF file first.");
+  const bytes=new Uint8Array(await f.arrayBuffer()), total=(await loadPdf(bytes)).getPageCount();
+  const spec=$("rotatePages").value.trim(), idx = spec ? parsePageSpec(spec,total) : null;
+  const out=await rotatePdfBytes(bytes, +$("rotateAngle").value, idx);
+  download(out, base(f.name)+"-rotated.pdf");
+  setStatus("rotateStatus", "Done ✓ Rotated " + (idx?idx.length:total) + " of " + total + " pages.", "ok");
+});
+
+$("imagesBtn").onclick = () => busy("imagesBtn","imagesStatus","Making your PDF… please wait.", async () => {
+  needLibs(); const fs=imageFiles(); if (!fs.length) throw new Error("Please choose at least one JPG or PNG image.");
+  const images=[];
+  for (const f of fs) {
+    const bytes=new Uint8Array(await f.arrayBuffer());
+    const isPng = bytes[0]===0x89 && bytes[1]===0x50, isJpg = bytes[0]===0xFF && bytes[1]===0xD8;
+    if (!isPng && !isJpg) throw new Error('"'+f.name+'" is not a JPG or PNG image. Remove it and try again.');
+    images.push({bytes, type: isPng ? "png" : "jpg"});
+  }
+  const out=await imagesToPdfBytes(images);
+  download(out, "images-to-pdf.pdf");
+  setStatus("imagesStatus", "Done ✓ " + fs.length + " image" + (fs.length===1?"":"s") + " → " + fs.length + "-page PDF (" + fmt(out.length) + ").", "ok");
+});
+
+async function openPdfJs(file) {
+  if (!window.pdfjsLib) throw new Error("The PDF viewer library did not load. Check your internet connection and refresh the page.");
+  const task = pdfjsLib.getDocument({ data: new Uint8Array(await file.arrayBuffer()),
+    standardFontDataUrl: "https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/standard_fonts/",
+    cMapUrl: "https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/cmaps/", cMapPacked: true });
+  let rejectPw; const pw = new Promise((_, rej) => { rejectPw = rej; });
+  task.onPassword = () => rejectPw(new Error("This PDF is password-protected or encrypted, so it cannot be processed here.")); // never ask for or bypass a password
+  try { return await Promise.race([task.promise, pw]); }
+  catch(e) { if (/password|encrypted/i.test(String(e&&e.message||e)) || (e&&e.name==="PasswordException")) throw new Error("This PDF is password-protected or encrypted, so it cannot be processed here."); throw e; }
+}
+
+$("jpgBtn").onclick = () => busy("jpgBtn","jpgStatus","Converting… please wait.", async () => {
+  const f=$("jpgFile").files[0]; if (!f) throw new Error("Please choose a PDF file first.");
+  $("jpgResults").innerHTML="";
+  const pdf=await openPdfJs(f), scale=+$("jpgScale").value;
+  for (let n=1;n<=pdf.numPages;n++) {
+    setStatus("jpgStatus", "Converting page " + n + " of " + pdf.numPages + "…");
+    const page=await pdf.getPage(n), vp=page.getViewport({scale});
+    const c=document.createElement("canvas"); c.width=Math.round(vp.width); c.height=Math.round(vp.height);
+    const ctx=c.getContext("2d"); ctx.fillStyle="#ffffff"; ctx.fillRect(0,0,c.width,c.height);
+    await page.render({canvasContext:ctx, viewport:vp}).promise;
+    const blob=await new Promise(r=>c.toBlob(r,"image/jpeg",0.9));
+    if (!blob) throw new Error("Page "+n+" could not be turned into an image on this device.");
+    const url=URL.createObjectURL(blob), d=document.createElement("div"); d.className="result";
+    const img=document.createElement("img"); img.src=url; img.alt="Page "+n+" of "+f.name; img.loading="lazy";
+    const p=document.createElement("p"); p.textContent="Page "+n+" · "+c.width+" × "+c.height+" · "+fmt(blob.size);
+    const a=document.createElement("a"); a.className="btn small"; a.textContent="Download JPG "+n; a.href=url; a.download=base(f.name)+"-page-"+n+".jpg";
+    d.append(img,p,a); $("jpgResults").appendChild(d); page.cleanup();
+  }
+  setStatus("jpgStatus", "Done ✓ " + pdf.numPages + " JPG image" + (pdf.numPages===1?"":"s") + " ready below.", "ok");
+  pdf.destroy();
+});
+
+$("infoBtn").onclick = () => busy("infoBtn","infoStatus","Reading PDF…", async () => {
+  const f=$("infoFile").files[0]; if (!f) throw new Error("Please choose a PDF file first.");
+  const pdf=await openPdfJs(f), meta=(await pdf.getMetadata().catch(()=>({info:{}}))).info||{};
+  const p1=await pdf.getPage(1), vp=p1.getViewport({scale:1});
+  const rows=[["File",f.name],["File size",fmt(f.size)],["Pages",pdf.numPages],
+    ["First page size", Math.round(vp.width/72*25.4)+" × "+Math.round(vp.height/72*25.4)+" mm ("+Math.round(vp.width)+" × "+Math.round(vp.height)+" pt)"],
+    ["Title",meta.Title||"—"],["Author",meta.Author||"—"],["Created with",meta.Creator||meta.Producer||"—"]];
+  const t=document.createElement("table");
+  rows.forEach(([k,v])=>{ const tr=document.createElement("tr"); const th=document.createElement("th"); th.textContent=k; const td=document.createElement("td"); td.textContent=v; tr.append(th,td); t.appendChild(tr); });
+  $("infoResults").innerHTML=""; $("infoResults").appendChild(t);
+  setStatus("infoStatus", "Done ✓ This PDF has " + pdf.numPages + " page" + (pdf.numPages===1?"":"s") + ".", "ok");
+  pdf.destroy();
+});
+</script>
+</body>
+</html>
