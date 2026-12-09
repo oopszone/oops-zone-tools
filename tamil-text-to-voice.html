@@ -167,6 +167,11 @@
   }
   .voice-note.show{display:block}
   .voice-note strong{color:#fef3c7}
+  .voice-meta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}
+  .voice-count{font-size:.9rem;color:var(--muted)}
+  .voice-count strong{color:var(--text)}
+  .voice-tip{margin-top:12px;padding:12px 14px;background:var(--panel-2);border:1px solid var(--border-soft);border-radius:10px;color:var(--muted);font-size:.9rem}
+  .voice-tip strong{color:var(--text)}
 
   /* Playback bar */
   .playback{
@@ -285,13 +290,34 @@
 
       <div class="controls">
         <div class="control full">
-          <label for="voiceSelect">Voice</label>
-          <select id="voiceSelect" aria-describedby="voiceNote">
+          <label for="voiceSelect">Pure Tamil voice</label>
+          <select id="voiceSelect" aria-describedby="voiceCount voiceNote">
             <option value="">Loading voices…</option>
           </select>
-          <div class="voice-note" id="voiceNote" role="note">
-            <strong>No Tamil voice found on this device.</strong> No problem — press Play and the tool will still request Tamil (<span lang="ta">ta-IN</span>) speech. For the best Tamil voice, try <strong>Google Chrome on Android</strong>, where a Tamil voice is usually built in. On Windows, you can add Tamil in Settings → Time &amp; language → Speech.
+          <div class="voice-meta">
+            <div class="voice-count" id="voiceCount" aria-live="polite">Looking for Tamil voices on this device…</div>
+            <div class="mini-actions">
+              <button type="button" class="btn small" id="previewBtn">▶ Preview voice</button>
+              <button type="button" class="btn small" id="refreshVoicesBtn">Refresh voices</button>
+            </div>
           </div>
+          <div class="voice-tip"><strong>Want more Tamil voices?</strong> Open this page in <strong>Microsoft Edge</strong> — it usually offers the widest free choice, including Microsoft Pallavi and Valluvar for Tamil (India) and, where available, Tamil voices for Sri Lanka, Malaysia and Singapore. Chrome on Android usually gives a built-in Tamil voice. This tool lists every Tamil voice your browser provides; it cannot add voices your device does not have.</div>
+          <div class="voice-note" id="voiceNote" role="note">
+            <strong>No Tamil voice found on this device yet.</strong> Press Refresh voices, or try Microsoft Edge or Google Chrome on Android. You can still press Play and the tool will request Tamil (ta-IN) speech. On Windows, you can add Tamil in Settings → Time &amp; language → Speech.
+          </div>
+        </div>
+
+        <div class="control full">
+          <label for="styleSelect">Voice style <span class="val">not a new voice</span></label>
+          <select id="styleSelect">
+            <option value="normal">Normal</option>
+            <option value="gentle">Gentle — softer and slower</option>
+            <option value="deep">Deep — lower pitch</option>
+            <option value="bright">Bright — higher pitch</option>
+            <option value="teacher">Slow teacher — clear and slow</option>
+            <option value="news">Fast reader</option>
+            <option value="custom">Custom — my slider settings</option>
+          </select>
         </div>
 
         <div class="control">
@@ -333,7 +359,7 @@
         <div class="step">
           <span class="num" aria-hidden="true">2</span>
           <h3>Choose a voice</h3>
-          <p>Tamil voices are listed first in the Voice menu. Speed and pitch sliders let you slow down for learning or raise the pitch for a lighter voice.</p>
+          <p>Every Tamil voice your browser provides is listed first, grouped by India, Sri Lanka, Malaysia and Singapore. Preview a voice, then choose a style or adjust speed and pitch.</p>
         </div>
         <div class="step">
           <span class="num" aria-hidden="true">3</span>
@@ -359,9 +385,16 @@
       </details>
 
       <details class="faq">
+        <summary>How many Tamil voices are there? Why does the number change?</summary>
+        <div class="answer">
+          <p>The tool shows <strong>every pure Tamil voice your own browser and device provide</strong> — Tamil from India (ta-IN), Sri Lanka (ta-LK), Malaysia (ta-MY), Singapore (ta-SG) and any other Tamil locale — and the line under the voice menu tells you exactly how many were found. There is no fixed number for everyone: a phone may have one Tamil voice, while Microsoft Edge usually offers several, including Microsoft Pallavi and Valluvar for India and, where available, voices for Sri Lanka, Malaysia and Singapore. The Gentle, Deep, Bright and other styles only change speed and pitch; they are not extra real voices.</p>
+        </div>
+      </details>
+
+      <details class="faq">
         <summary>Which browser gives the best Tamil voice?</summary>
         <div class="answer">
-          <p>Google Chrome on Android usually gives the clearest Tamil voice, because most Android phones include a Tamil text-to-speech voice. Chrome on Windows, Mac and Chromebook also works well. Safari on iPhone can read Tamil if a Tamil voice is installed in iOS Settings → Accessibility → Spoken Content → Voices.</p>
+          <p>Microsoft Edge usually gives the most Tamil voices. Google Chrome on Android is also a good choice, because most Android phones include a Tamil text-to-speech voice. Safari on iPhone can read Tamil if a Tamil voice is installed in iOS Settings → Accessibility → Spoken Content → Voices.</p>
         </div>
       </details>
 
@@ -433,6 +466,10 @@
   var statusBar   = document.getElementById("statusBar");
   var statusText  = document.getElementById("statusText");
   var noSupport   = document.getElementById("noSupport");
+  var voiceCount  = document.getElementById("voiceCount");
+  var refreshVoicesBtn = document.getElementById("refreshVoicesBtn");
+  var previewBtn  = document.getElementById("previewBtn");
+  var styleSelect = document.getElementById("styleSelect");
 
   var SAMPLE_TEXT = "வணக்கம்! இது தமிழ் உரையை குரலாக மாற்றும் இலவச கருவி. உங்கள் தமிழ் உரையை இந்தப் பெட்டியில் தட்டச்சு செய்யவும் அல்லது ஒட்டவும். பின்னர் Play பொத்தானை அழுத்தினால், உங்கள் உரை உரக்க வாசிக்கப்படும். வேகத்தையும் குரல் ஒலியையும் நீங்கள் மாற்றலாம். நன்றி!";
 
@@ -506,67 +543,98 @@
   /* ---------- Sliders ---------- */
   function syncRate()  { rateVal.textContent  = Number(rateRange.value).toFixed(1) + "×"; }
   function syncPitch() { pitchVal.textContent = Number(pitchRange.value).toFixed(1); }
-  rateRange.addEventListener("input", syncRate);
-  pitchRange.addEventListener("input", syncPitch);
+  rateRange.addEventListener("input", function(){ syncRate(); styleSelect.value="custom"; });
+  pitchRange.addEventListener("input", function(){ syncPitch(); styleSelect.value="custom"; });
+  var STYLE_PRESETS={normal:[1,1],gentle:[0.9,1.1],deep:[0.9,0.6],bright:[1,1.4],teacher:[0.7,1],news:[1.3,1]};
+  styleSelect.addEventListener("change", function(){
+    var preset=STYLE_PRESETS[styleSelect.value]; if(!preset) return;
+    rateRange.value=preset[0]; pitchRange.value=preset[1]; syncRate(); syncPitch();
+  });
   syncRate(); syncPitch();
 
   /* ---------- Voices ---------- */
-  var voicesLoaded = false;
+  /* VOICE_LOGIC_START */
+  function normalizeLang(lang){ return String(lang||"").trim().replace(/_/g,"-").toLowerCase(); }
+  function isTamilVoice(v){
+    var lang=normalizeLang(v&&v.lang);
+    return /^(ta|tam)(-|$)/.test(lang) || /tamil|தமிழ்/i.test(String((v&&v.name)||""));
+  }
+  function tamilGroupKey(v){
+    var lang=normalizeLang(v.lang);
+    if(lang==="ta-in"||lang.indexOf("ta-in-")===0) return "ta-IN";
+    if(lang==="ta-lk"||lang.indexOf("ta-lk-")===0) return "ta-LK";
+    if(lang==="ta-my"||lang.indexOf("ta-my-")===0) return "ta-MY";
+    if(lang==="ta-sg"||lang.indexOf("ta-sg-")===0) return "ta-SG";
+    return "ta-other";
+  }
+  function knownGender(v){
+    if(!/microsoft/i.test(v.name||"")) return "";
+    var female=/\b(Pallavi|Saranya|Kani|Venba)\b/i, male=/\b(Valluvar|Kumar|Surya|Anbu)\b/i;
+    return female.test(v.name) ? "Female" : (male.test(v.name) ? "Male" : "");
+  }
+  function voiceLabel(v){
+    var gender=knownGender(v), lang=v.lang||"";
+    return v.name + (lang ? " ("+lang+")" : "") + (gender ? " — "+gender : "") + (v.default ? " — default" : "");
+  }
+  function classifyVoices(voices){
+    var groups={"ta-IN":[],"ta-LK":[],"ta-MY":[],"ta-SG":[],"ta-other":[],"other":[]};
+    (voices||[]).forEach(function(v){ groups[isTamilVoice(v)?tamilGroupKey(v):"other"].push(v); });
+    Object.keys(groups).forEach(function(k){ groups[k].sort(function(a,b){ return String(a.name).localeCompare(String(b.name)); }); });
+    return groups;
+  }
+  /* VOICE_LOGIC_END */
+  var voicesLoaded=false, voiceEntries=[];
   function populateVoices() {
-    if (!synth) return;
-    var voices = synth.getVoices();
-    if (!voices || voices.length === 0) return;
-    voicesLoaded = true;
-
-    var tamil = [], others = [];
-    voices.forEach(function (v) {
-      var lang = (v.lang || "").toLowerCase();
-      if (lang.indexOf("ta") === 0 || /tamil/i.test(v.name)) tamil.push(v);
-      else others.push(v);
-    });
-    function byName(a, b) { return a.name < b.name ? -1 : a.name > b.name ? 1 : 0; }
-    tamil.sort(byName); others.sort(byName);
-
-    var prevValue = voiceSelect.value;
-    voiceSelect.innerHTML = "";
-
-    function addGroup(label, list) {
-      if (!list.length) return;
-      var group = document.createElement("optgroup");
-      group.label = label;
-      list.forEach(function (v) {
-        var opt = document.createElement("option");
-        opt.value = v.name + "||" + v.lang;
-        opt.textContent = v.name + " (" + v.lang + ")" + (v.default ? " — default" : "");
-        group.appendChild(opt);
+    if (!synth) return 0;
+    var voices=Array.prototype.slice.call(synth.getVoices()||[]);
+    if (!voices.length) return 0;
+    voicesLoaded=true;
+    var groups=classifyVoices(voices);
+    var labels={"ta-IN":"Tamil — India (ta-IN)","ta-LK":"Tamil — Sri Lanka (ta-LK)","ta-MY":"Tamil — Malaysia (ta-MY)","ta-SG":"Tamil — Singapore (ta-SG)","ta-other":"Other Tamil voices","other":"Other language voices"};
+    var order=["ta-IN","ta-LK","ta-MY","ta-SG","ta-other","other"];
+    var tamilTotal=order.slice(0,5).reduce(function(n,k){return n+groups[k].length;},0);
+    var prevValue=voiceSelect.value, seen={};
+    voiceSelect.innerHTML=""; voiceEntries=[];
+    order.forEach(function(key){
+      if(!groups[key].length) return;
+      var group=document.createElement("optgroup");
+      group.label=labels[key]+" · "+groups[key].length;
+      groups[key].forEach(function(v){
+        var base=[v.voiceURI||"",v.name||"",v.lang||"",v.localService?"local":"online"].join("||");
+        seen[base]=(seen[base]||0)+1;
+        var id=base+"||"+seen[base];
+        voiceEntries.push({id:id,voice:v,tamil:key!=="other"});
+        var opt=document.createElement("option"); opt.value=id; opt.textContent=voiceLabel(v); group.appendChild(opt);
       });
       voiceSelect.appendChild(group);
-    }
-    addGroup("Tamil voices", tamil);
-    addGroup("Other voices", others);
-
-    if (prevValue && voiceSelect.querySelector('option[value="' + CSS.escape(prevValue) + '"]')) {
-      voiceSelect.value = prevValue;
-    } else if (tamil.length) {
-      voiceSelect.value = tamil[0].name + "||" + tamil[0].lang;
-    }
-
-    if (tamil.length === 0) {
-      voiceNote.classList.add("show");
-    } else {
-      voiceNote.classList.remove("show");
-    }
+    });
+    var previous=voiceEntries.filter(function(e){return e.id===prevValue;})[0];
+    var firstTamil=voiceEntries.filter(function(e){return e.tamil;})[0];
+    if(previous) voiceSelect.value=previous.id;
+    else if(firstTamil) voiceSelect.value=firstTamil.id;
+    voiceCount.innerHTML=tamilTotal ? "<strong>"+tamilTotal+" pure Tamil voice"+(tamilTotal===1?"":"s")+"</strong> found on this device." : "<strong>No pure Tamil voice</strong> found on this device yet.";
+    voiceNote.classList.toggle("show", tamilTotal===0);
+    return tamilTotal;
   }
   function getSelectedVoice() {
-    if (!synth || !voiceSelect.value) return null;
-    var parts = voiceSelect.value.split("||");
-    var name = parts[0], lang = parts[1];
-    var all = synth.getVoices();
-    for (var i = 0; i < all.length; i++) {
-      if (all[i].name === name && all[i].lang === lang) return all[i];
-    }
-    return null;
+    var entry=voiceEntries.filter(function(e){return e.id===voiceSelect.value;})[0];
+    return entry ? entry.voice : null;
   }
+  refreshVoicesBtn.addEventListener("click", function(){
+    var n=populateVoices();
+    setStatus("", n ? "<strong>Voices refreshed.</strong> "+n+" pure Tamil voice"+(n===1?"":"s")+" found." : "<strong>No Tamil voice found yet.</strong> Try Microsoft Edge or Chrome on Android.");
+  });
+  previewBtn.addEventListener("click", function(){
+    if(!synth) return;
+    stopSpeaking();
+    var u=new SpeechSynthesisUtterance("வணக்கம்! இது ஒரு தமிழ் குரல்.");
+    u.lang="ta-IN"; var v=getSelectedVoice(); if(v){u.voice=v;u.lang=v.lang||"ta-IN";}
+    u.rate=Number(rateRange.value); u.pitch=Number(pitchRange.value);
+    setStatus("speaking","<strong>Previewing voice…</strong>");
+    u.onend=function(){setStatus("","<strong>Ready.</strong> Add some Tamil text and press Play.");};
+    u.onerror=u.onend;
+    synth.speak(u);
+  });
 
   /* ---------- Chunking (keeps Chrome from cutting off long text) ---------- */
   function chunkText(text) {
@@ -715,23 +783,22 @@
     setStatus("", "<strong>Not supported here.</strong> Please open this page in Google Chrome.");
   } else {
     populateVoices();
-    if (typeof synth.onvoiceschanged !== "undefined") {
-      synth.onvoiceschanged = populateVoices;
-    }
-    // Some browsers load voices slowly; retry a few times.
+    if (synth.addEventListener) synth.addEventListener("voiceschanged", populateVoices);
+    else if (typeof synth.onvoiceschanged !== "undefined") synth.onvoiceschanged = populateVoices;
+    // Online/natural voices can arrive after the first local list, so keep
+    // rechecking briefly instead of stopping at the first non-empty list.
     var tries = 0;
     var voiceTimer = setInterval(function () {
-      tries++;
-      if (voicesLoaded) { clearInterval(voiceTimer); return; }
-      if (tries > 10) {
+      tries++; populateVoices();
+      if (tries >= 20) {
         clearInterval(voiceTimer);
-        // Browser never offered any voices — say so plainly instead of "Loading…" forever.
-        voiceSelect.innerHTML = '<option value="">No voices available in this browser — speech will still be requested in Tamil (ta-IN)</option>';
-        voiceNote.classList.add("show");
-        return;
+        if (!voicesLoaded) {
+          voiceSelect.innerHTML = '<option value="">No voices available in this browser — speech will still be requested in Tamil (ta-IN)</option>';
+          voiceCount.innerHTML = "<strong>No pure Tamil voice</strong> found on this device yet.";
+          voiceNote.classList.add("show");
+        }
       }
-      populateVoices();
-    }, 300);
+    }, 500);
   }
 })();
 </script>
