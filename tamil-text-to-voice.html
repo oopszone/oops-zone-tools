@@ -1,0 +1,739 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="Tamil Text to Voice Converter Online Free — paste or type Tamil text and listen to it read aloud in your browser. Choose voice, speed and pitch. No sign-up, no API key, works free on mobile and desktop." />
+<meta name="keywords" content="Tamil text to voice, Tamil text to speech, Tamil TTS online free, Tamil voice converter, ta-IN text to speech, OOPS ZONE tools" />
+<meta property="og:title" content="Tamil Text to Voice Converter Online Free — OOPS ZONE Tools" />
+<meta property="og:description" content="Convert Tamil text to natural voice instantly in your browser. Free, no sign-up. Choose voice, speed and pitch and listen." />
+<meta property="og:type" content="website" />
+<link rel="icon" href="data:," />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<title>Tamil Text to Voice Converter Online Free — OOPS ZONE Tools</title>
+<style>
+  :root{
+    --bg:#0f172a;
+    --bg-2:#0b1120;
+    --panel:#1e293b;
+    --panel-2:#162032;
+    --border:#334155;
+    --border-soft:#263449;
+    --text:#f8fafc;
+    --muted:#cbd5e1;
+    --muted-2:#94a3b8;
+    --purple:#7c3aed;
+    --purple-hover:#6d28d9;
+    --purple-soft:#a78bfa;
+    --green:#22c55e;
+    --amber:#fbbf24;
+    --red:#f87171;
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:"Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height:1.6;
+    padding-bottom:max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+  }
+  button, [role="button"], select, summary, input:not([type="checkbox"],[type="radio"]){min-height:2.75rem}
+  a{color:var(--purple-soft)}
+  a:hover{color:#c4b5fd}
+  :focus-visible{outline:3px solid var(--purple-soft); outline-offset:2px; border-radius:6px}
+
+  .wrap{max-width:880px; margin:0 auto; padding:0 16px 48px}
+
+  /* Top bar */
+  .topbar{
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+    padding:14px 0 6px;
+  }
+  .back-link{
+    display:inline-flex; align-items:center; gap:8px;
+    min-height:44px; padding:8px 14px;
+    background:var(--panel); border:1px solid var(--border);
+    border-radius:999px; color:var(--text); text-decoration:none;
+    font-size:.9rem; font-weight:600;
+  }
+  .back-link:hover{border-color:var(--purple); color:var(--text)}
+  .brand{font-weight:800; letter-spacing:.04em; font-size:.85rem; color:var(--muted)}
+  .brand strong{color:var(--text)}
+  .brand span{color:var(--purple-soft)}
+
+  /* Hero */
+  .hero{padding:22px 0 8px; text-align:left}
+  .hero h1{
+    margin:0 0 10px; font-size:clamp(1.7rem, 5.5vw, 2.6rem);
+    line-height:1.15; font-weight:800; letter-spacing:-.01em;
+  }
+  .hero h1 .accent{
+    background:linear-gradient(90deg,#a78bfa,#7c3aed);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .hero .tamil-line{
+    font-family:"Noto Sans Tamil", sans-serif;
+    font-size:clamp(1.05rem,3.5vw,1.3rem); color:var(--purple-soft); font-weight:600; margin:0 0 10px;
+  }
+  .hero p.lead{margin:0; color:var(--muted); font-size:1rem; max-width:640px}
+  .badges{display:flex; flex-wrap:wrap; gap:8px; margin-top:14px}
+  .badge{
+    font-size:.8rem; font-weight:600; color:var(--muted);
+    background:var(--panel-2); border:1px solid var(--border-soft);
+    padding:6px 12px; border-radius:999px;
+  }
+  .badge b{color:var(--text)}
+
+  /* Converter card */
+  .card{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:20px;
+    margin-top:22px;
+  }
+  .card label.field-label{
+    display:block; font-weight:700; font-size:.95rem; margin-bottom:8px;
+  }
+  textarea{
+    width:100%; min-height:190px; resize:vertical;
+    background:var(--bg-2); color:var(--text);
+    border:1px solid var(--border); border-radius:12px;
+    padding:16px; font-size:1.15rem; line-height:1.8;
+    font-family:"Noto Sans Tamil","Inter",sans-serif;
+  }
+  textarea::placeholder{color:var(--muted-2)}
+  textarea:focus{border-color:var(--purple); outline:none; box-shadow:0 0 0 3px rgba(124,58,237,.35)}
+  .text-meta{
+    display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;
+    margin-top:10px;
+  }
+  .counts{font-size:.88rem; color:var(--muted)}
+  .counts strong{color:var(--text)}
+  .mini-actions{display:flex; flex-wrap:wrap; gap:8px}
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    border:1px solid var(--border); background:var(--panel-2); color:var(--text);
+    border-radius:10px; padding:10px 16px; font-size:.95rem; font-weight:600;
+    cursor:pointer; font-family:inherit; min-height:44px;
+    transition:background .15s ease, border-color .15s ease, transform .05s ease;
+  }
+  .btn:hover{border-color:var(--purple-soft)}
+  .btn:active{transform:scale(.98)}
+  .btn:disabled{opacity:.45; cursor:not-allowed}
+  .btn.small{min-height:40px; padding:7px 13px; font-size:.88rem}
+  .btn.primary{
+    background:var(--purple); border-color:var(--purple); color:#fff;
+    font-size:1.05rem; padding:12px 26px; border-radius:12px;
+  }
+  .btn.primary:hover{background:var(--purple-hover); border-color:var(--purple-hover)}
+  .btn.danger:hover{border-color:var(--red); color:#fecaca}
+  .btn svg{flex:none}
+
+  /* Controls grid */
+  .controls{
+    display:grid; grid-template-columns:1fr; gap:18px; margin-top:20px;
+  }
+  @media (min-width:640px){
+    .controls{grid-template-columns:1fr 1fr}
+    .controls .full{grid-column:1 / -1}
+  }
+  .control label{display:flex; justify-content:space-between; align-items:baseline; font-weight:600; font-size:.93rem; margin-bottom:6px}
+  .control label .val{
+    background:var(--bg-2); border:1px solid var(--border-soft); color:var(--purple-soft);
+    font-weight:700; font-size:.85rem; padding:2px 10px; border-radius:999px; font-variant-numeric:tabular-nums;
+  }
+  select{
+    width:100%; background:var(--bg-2); color:var(--text);
+    border:1px solid var(--border); border-radius:10px;
+    padding:10px 12px; font-size:.95rem; font-family:inherit; min-height:44px;
+  }
+  select:focus{border-color:var(--purple); outline:none; box-shadow:0 0 0 3px rgba(124,58,237,.35)}
+  input[type="range"]{
+    width:100%; accent-color:var(--purple); height:44px; cursor:pointer;
+  }
+  .range-scale{display:flex; justify-content:space-between; font-size:.75rem; color:var(--muted-2); margin-top:-6px}
+
+  .voice-note{
+    display:none; margin-top:12px; padding:12px 14px;
+    background:rgba(251,191,36,.1); border:1px solid rgba(251,191,36,.45);
+    border-radius:10px; color:#fde68a; font-size:.9rem;
+  }
+  .voice-note.show{display:block}
+  .voice-note strong{color:#fef3c7}
+
+  /* Playback bar */
+  .playback{
+    display:flex; flex-wrap:wrap; gap:10px; align-items:center;
+    margin-top:22px; padding-top:20px; border-top:1px solid var(--border-soft);
+  }
+  .status{
+    display:flex; align-items:center; gap:9px; width:100%;
+    font-size:.92rem; color:var(--muted); min-height:24px;
+  }
+  .status .dot{width:10px; height:10px; border-radius:50%; background:var(--muted-2); flex:none}
+  .status.speaking .dot{background:var(--green); box-shadow:0 0 0 4px rgba(34,197,94,.2)}
+  .status.paused .dot{background:var(--amber); box-shadow:0 0 0 4px rgba(251,191,36,.18)}
+  .status strong{color:var(--text)}
+  @media (prefers-reduced-motion: no-preference){
+    .status.speaking .dot{animation:pulse 1.2s ease-in-out infinite}
+    @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
+  }
+  .feedback{
+    display:none; font-size:.88rem; font-weight:600; color:#86efac;
+  }
+  .feedback.show{display:inline}
+
+  .no-support{
+    display:none; margin-top:22px; padding:14px 16px;
+    background:rgba(248,113,113,.1); border:1px solid rgba(248,113,113,.5);
+    border-radius:12px; color:#fecaca; font-size:.95rem;
+  }
+  .no-support.show{display:block}
+
+  /* Content sections */
+  section.info{margin-top:40px}
+  section.info h2{font-size:1.4rem; margin:0 0 14px; font-weight:800}
+  section.info h2 .accent{color:var(--purple-soft)}
+  .steps{display:grid; gap:12px; grid-template-columns:1fr}
+  @media (min-width:640px){.steps{grid-template-columns:1fr 1fr}}
+  .step{
+    background:var(--panel); border:1px solid var(--border-soft);
+    border-radius:12px; padding:16px;
+  }
+  .step .num{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:30px; height:30px; border-radius:50%;
+    background:var(--purple); color:#fff; font-weight:800; font-size:.9rem; margin-bottom:8px;
+  }
+  .step h3{margin:0 0 5px; font-size:1rem}
+  .step p{margin:0; color:var(--muted); font-size:.92rem}
+  .step p .ta{font-family:"Noto Sans Tamil",sans-serif}
+
+  details.faq{
+    background:var(--panel); border:1px solid var(--border-soft);
+    border-radius:12px; margin-bottom:10px; overflow:hidden;
+  }
+  details.faq summary{
+    cursor:pointer; padding:14px 16px; font-weight:700; font-size:.98rem;
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    list-style:none; min-height:44px;
+  }
+  details.faq summary::-webkit-details-marker{display:none}
+  details.faq summary::after{content:"+"; color:var(--purple-soft); font-size:1.3rem; font-weight:800; flex:none}
+  details.faq[open ] summary::after{content:"–"}
+  details.faq .answer{padding:0 16px 16px; color:var(--muted); font-size:.94rem}
+  details.faq .answer p{margin:0 0 8px}
+  details.faq .answer p:last-child{margin-bottom:0}
+
+  footer{
+    margin-top:44px; padding-top:20px; border-top:1px solid var(--border-soft);
+    color:var(--muted-2); font-size:.88rem; text-align:center;
+  }
+  footer a{font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <a class="back-link" href="https://oopszone.github.io/oops-zone-tools/tools-hub.html" aria-label="Back to OOPS ZONE Tools Hub">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Tools Hub
+    </a>
+    <div class="brand"><strong>OOPS</strong> <span>ZONE</span> · TOOLS</div>
+  </div>
+
+  <header class="hero">
+    <h1>Tamil Text to <span class="accent">Voice</span> Converter</h1>
+    <p class="tamil-line" lang="ta">தமிழ் உரையை குரலாக மாற்றுங்கள் — இலவசம்!</p>
+    <p class="lead">Paste or type any Tamil text, pick a voice, set the speed and pitch, and hear it read aloud — right in your browser. Nothing to install, nothing to pay, no sign-up.</p>
+    <div class="badges" aria-hidden="true">
+      <span class="badge"><b>100% Free</b></span>
+      <span class="badge">No sign-up</span>
+      <span class="badge">Works on mobile &amp; desktop</span>
+      <span class="badge">This page uploads nothing</span>
+    </div>
+  </header>
+
+  <main>
+    <div class="no-support" id="noSupport" role="alert">
+      <strong>Speech is not supported in this browser.</strong> Your browser does not offer the Web Speech API, so this tool cannot read text aloud here. Please try <strong>Google Chrome</strong> on Android, Windows, Mac or Chromebook — Chrome includes Tamil voices on most devices.
+    </div>
+
+    <div class="card" id="converterCard">
+      <label class="field-label" for="textInput">Your Tamil text</label>
+      <textarea id="textInput" lang="ta" placeholder="இங்கே உங்கள் தமிழ் உரையை தட்டச்சு செய்யவும் அல்லது ஒட்டவும்… (Type or paste your Tamil text here…)" aria-describedby="charCount" spellcheck="false"></textarea>
+
+      <div class="text-meta">
+        <div class="counts" id="charCount" aria-live="polite"><strong>0</strong> characters · <strong>0</strong> words</div>
+        <div class="mini-actions">
+          <button type="button" class="btn small" id="sampleBtn">
+            <span lang="ta">மாதிரி உரை</span> · Sample
+          </button>
+          <button type="button" class="btn small" id="copyBtn">Copy text</button>
+          <button type="button" class="btn small danger" id="clearBtn">Clear</button>
+          <span class="feedback" id="copyFeedback" role="status">Copied ✓</span>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="control full">
+          <label for="voiceSelect">Voice</label>
+          <select id="voiceSelect" aria-describedby="voiceNote">
+            <option value="">Loading voices…</option>
+          </select>
+          <div class="voice-note" id="voiceNote" role="note">
+            <strong>No Tamil voice found on this device.</strong> No problem — press Play and the tool will still request Tamil (<span lang="ta">ta-IN</span>) speech. For the best Tamil voice, try <strong>Google Chrome on Android</strong>, where a Tamil voice is usually built in. On Windows, you can add Tamil in Settings → Time &amp; language → Speech.
+          </div>
+        </div>
+
+        <div class="control">
+          <label for="rateRange">Speed <span class="val" id="rateVal">1.0×</span></label>
+          <input type="range" id="rateRange" min="0.5" max="2" step="0.1" value="1" aria-describedby="rateVal" />
+          <div class="range-scale"><span>0.5× slower</span><span>2× faster</span></div>
+        </div>
+
+        <div class="control">
+          <label for="pitchRange">Pitch <span class="val" id="pitchVal">1.0</span></label>
+          <input type="range" id="pitchRange" min="0" max="2" step="0.1" value="1" aria-describedby="pitchVal" />
+          <div class="range-scale"><span>0 lower</span><span>2 higher</span></div>
+        </div>
+      </div>
+
+      <div class="playback">
+        <div class="status" id="statusBar" aria-live="polite">
+          <span class="dot" aria-hidden="true"></span>
+          <span id="statusText"><strong>Ready.</strong> Add some Tamil text and press Play.</span>
+        </div>
+        <button type="button" class="btn primary" id="playBtn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.8v14.4c0 .9 1 1.5 1.8 1L20 13a1.2 1.2 0 0 0 0-2L8.8 3.9C8 3.4 7 4 7 4.8z"/></svg>
+          Play
+        </button>
+        <button type="button" class="btn" id="pauseBtn" disabled>Pause</button>
+        <button type="button" class="btn" id="resumeBtn" disabled>Resume</button>
+        <button type="button" class="btn danger" id="stopBtn" disabled>Stop</button>
+      </div>
+    </div>
+
+    <section class="info" aria-labelledby="howto-h">
+      <h2 id="howto-h">How to <span class="accent">use</span> it</h2>
+      <div class="steps">
+        <div class="step">
+          <span class="num" aria-hidden="true">1</span>
+          <h3>Add your Tamil text</h3>
+          <p>Type or paste Tamil text into the big box — or tap <span class="ta" lang="ta">மாதிரி உரை</span> (Sample) to try a ready-made line first.</p>
+        </div>
+        <div class="step">
+          <span class="num" aria-hidden="true">2</span>
+          <h3>Choose a voice</h3>
+          <p>Tamil voices are listed first in the Voice menu. Speed and pitch sliders let you slow down for learning or raise the pitch for a lighter voice.</p>
+        </div>
+        <div class="step">
+          <span class="num" aria-hidden="true">3</span>
+          <h3>Press Play</h3>
+          <p>Your text is read aloud instantly. Long text is spoken in parts automatically, so nothing gets cut off. Use Pause, Resume and Stop any time.</p>
+        </div>
+        <div class="step">
+          <span class="num" aria-hidden="true">4</span>
+          <h3>Copy or clear</h3>
+          <p>Tap <strong>Copy text</strong> to reuse your text anywhere, or <strong>Clear</strong> to start fresh. This page never stores or uploads your text.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="info" aria-labelledby="faq-h">
+      <h2 id="faq-h">Frequently asked <span class="accent">questions</span></h2>
+
+      <details class="faq">
+        <summary>Is this Tamil text to voice converter really free?</summary>
+        <div class="answer">
+          <p>Yes — completely free, with no sign-up and no API key. It uses the speech voices already built into your browser and device (the Web Speech API), so there is nothing to pay for and nothing to install.</p>
+        </div>
+      </details>
+
+      <details class="faq">
+        <summary>Which browser gives the best Tamil voice?</summary>
+        <div class="answer">
+          <p>Google Chrome on Android usually gives the clearest Tamil voice, because most Android phones include a Tamil text-to-speech voice. Chrome on Windows, Mac and Chromebook also works well. Safari on iPhone can read Tamil if a Tamil voice is installed in iOS Settings → Accessibility → Spoken Content → Voices.</p>
+        </div>
+      </details>
+
+      <details class="faq">
+        <summary>Why does it say “No Tamil voice found”?</summary>
+        <div class="answer">
+          <p>That message means your device has no Tamil voice installed. The tool will still ask your browser for Tamil (<span lang="ta">ta-IN</span>) speech when you press Play, and some browsers will manage it. To fix it properly, open this page in Chrome on Android, or add the Tamil speech pack in your device settings.</p>
+        </div>
+      </details>
+
+      <details class="faq">
+        <summary>Can I download the voice as an MP3 file?</summary>
+        <div class="answer">
+          <p>Not from this tool — and be careful of sites that promise it with browser speech. The browser's built-in speech plays the voice out loud, but it does not hand the page an audio file, so an honest MP3 download button is not possible with this free method. This tool focuses on listening: press Play and hear your Tamil text read aloud as many times as you like.</p>
+        </div>
+      </details>
+
+      <details class="faq">
+        <summary>Is my text uploaded anywhere?</summary>
+        <div class="answer">
+          <p>This page does not store or upload your text — it has no server at all, and your words are passed only to your browser's speech system. One honest note: some browsers speak using an online voice, and in that case your browser sends the text to that voice service to generate the speech. If you pick a voice that is built into your device (most Android Tamil voices are), the text never leaves your device.</p>
+        </div>
+      </details>
+
+      <details class="faq">
+        <summary>How much text can I convert at once?</summary>
+        <div class="answer">
+          <p>As much as you like. Very long passages are split into smaller parts automatically and spoken one after another, because some browsers — especially Chrome — stop reading a single very long passage part-way through. The status line shows which part is being read.</p>
+        </div>
+      </details>
+
+      <details class="faq">
+        <summary>The voice stopped in the middle. What should I do?</summary>
+        <div class="answer">
+          <p>Press Stop, then Play again — that fixes most cases. Keeping the tab visible while it reads also helps, since some phones pause background tabs. If the voice sounds wrong, check that a Tamil voice is selected in the Voice menu.</p>
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    <p>Part of <a href="https://oopszone.github.io/oops-zone-tools/tools-hub.html">OOPS ZONE Tools</a> · More free tools on the <a href="https://oopszone.blogspot.com/">OOPS ZONE blog</a>.</p>
+    <p>Tamil Text to Voice Converter — free online, powered by your browser's built-in speech.</p>
+  </footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var synth = window.speechSynthesis || null;
+
+  var textInput   = document.getElementById("textInput");
+  var charCount   = document.getElementById("charCount");
+  var voiceSelect = document.getElementById("voiceSelect");
+  var voiceNote   = document.getElementById("voiceNote");
+  var rateRange   = document.getElementById("rateRange");
+  var pitchRange  = document.getElementById("pitchRange");
+  var rateVal     = document.getElementById("rateVal");
+  var pitchVal    = document.getElementById("pitchVal");
+  var playBtn     = document.getElementById("playBtn");
+  var pauseBtn    = document.getElementById("pauseBtn");
+  var resumeBtn   = document.getElementById("resumeBtn");
+  var stopBtn     = document.getElementById("stopBtn");
+  var sampleBtn   = document.getElementById("sampleBtn");
+  var copyBtn     = document.getElementById("copyBtn");
+  var clearBtn    = document.getElementById("clearBtn");
+  var copyFeedback= document.getElementById("copyFeedback");
+  var statusBar   = document.getElementById("statusBar");
+  var statusText  = document.getElementById("statusText");
+  var noSupport   = document.getElementById("noSupport");
+
+  var SAMPLE_TEXT = "வணக்கம்! இது தமிழ் உரையை குரலாக மாற்றும் இலவச கருவி. உங்கள் தமிழ் உரையை இந்தப் பெட்டியில் தட்டச்சு செய்யவும் அல்லது ஒட்டவும். பின்னர் Play பொத்தானை அழுத்தினால், உங்கள் உரை உரக்க வாசிக்கப்படும். வேகத்தையும் குரல் ஒலியையும் நீங்கள் மாற்றலாம். நன்றி!";
+
+  var chunks = [];
+  var chunkIndex = 0;
+  var speaking = false;
+  var paused = false;
+  var keepAliveTimer = null;
+
+  /* ---------- Status + buttons ---------- */
+  function setStatus(mode, html) {
+    statusBar.className = "status" + (mode ? " " + mode : "");
+    statusText.innerHTML = html;
+    pauseBtn.disabled  = !(speaking && !paused);
+    resumeBtn.disabled = !(speaking && paused);
+    stopBtn.disabled   = !speaking;
+    playBtn.disabled   = speaking && !paused;
+  }
+
+  /* ---------- Character / word count ---------- */
+  function updateCount() {
+    var t = textInput.value;
+    var chars = t.length;
+    var words = t.trim() === "" ? 0 : t.trim().split(/\s+/).length;
+    charCount.innerHTML = "<strong>" + chars.toLocaleString("en-IN") + "</strong> characters · <strong>" + words.toLocaleString("en-IN") + "</strong> words";
+  }
+  textInput.addEventListener("input", updateCount);
+  updateCount();
+
+  /* ---------- Sample / Clear / Copy ---------- */
+  sampleBtn.addEventListener("click", function () {
+    textInput.value = SAMPLE_TEXT;
+    updateCount();
+    textInput.focus();
+  });
+
+  clearBtn.addEventListener("click", function () {
+    stopSpeaking();
+    textInput.value = "";
+    updateCount();
+    textInput.focus();
+    setStatus("", "<strong>Ready.</strong> Add some Tamil text and press Play.");
+  });
+
+  copyBtn.addEventListener("click", function () {
+    var t = textInput.value;
+    if (!t) {
+      copyFeedback.textContent = "Nothing to copy yet";
+      copyFeedback.classList.add("show");
+      setTimeout(function () { copyFeedback.classList.remove("show"); }, 2000);
+      return;
+    }
+    function done() {
+      copyFeedback.textContent = "Copied ✓";
+      copyFeedback.classList.add("show");
+      setTimeout(function () { copyFeedback.classList.remove("show"); }, 2000);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(t).then(done, function () { fallbackCopy(t); done(); });
+    } else {
+      fallbackCopy(t); done();
+    }
+  });
+  function fallbackCopy(t) {
+    textInput.focus();
+    textInput.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    textInput.setSelectionRange(textInput.value.length, textInput.value.length);
+  }
+
+  /* ---------- Sliders ---------- */
+  function syncRate()  { rateVal.textContent  = Number(rateRange.value).toFixed(1) + "×"; }
+  function syncPitch() { pitchVal.textContent = Number(pitchRange.value).toFixed(1); }
+  rateRange.addEventListener("input", syncRate);
+  pitchRange.addEventListener("input", syncPitch);
+  syncRate(); syncPitch();
+
+  /* ---------- Voices ---------- */
+  var voicesLoaded = false;
+  function populateVoices() {
+    if (!synth) return;
+    var voices = synth.getVoices();
+    if (!voices || voices.length === 0) return;
+    voicesLoaded = true;
+
+    var tamil = [], others = [];
+    voices.forEach(function (v) {
+      var lang = (v.lang || "").toLowerCase();
+      if (lang.indexOf("ta") === 0 || /tamil/i.test(v.name)) tamil.push(v);
+      else others.push(v);
+    });
+    function byName(a, b) { return a.name < b.name ? -1 : a.name > b.name ? 1 : 0; }
+    tamil.sort(byName); others.sort(byName);
+
+    var prevValue = voiceSelect.value;
+    voiceSelect.innerHTML = "";
+
+    function addGroup(label, list) {
+      if (!list.length) return;
+      var group = document.createElement("optgroup");
+      group.label = label;
+      list.forEach(function (v) {
+        var opt = document.createElement("option");
+        opt.value = v.name + "||" + v.lang;
+        opt.textContent = v.name + " (" + v.lang + ")" + (v.default ? " — default" : "");
+        group.appendChild(opt);
+      });
+      voiceSelect.appendChild(group);
+    }
+    addGroup("Tamil voices", tamil);
+    addGroup("Other voices", others);
+
+    if (prevValue && voiceSelect.querySelector('option[value="' + CSS.escape(prevValue) + '"]')) {
+      voiceSelect.value = prevValue;
+    } else if (tamil.length) {
+      voiceSelect.value = tamil[0].name + "||" + tamil[0].lang;
+    }
+
+    if (tamil.length === 0) {
+      voiceNote.classList.add("show");
+    } else {
+      voiceNote.classList.remove("show");
+    }
+  }
+  function getSelectedVoice() {
+    if (!synth || !voiceSelect.value) return null;
+    var parts = voiceSelect.value.split("||");
+    var name = parts[0], lang = parts[1];
+    var all = synth.getVoices();
+    for (var i = 0; i < all.length; i++) {
+      if (all[i].name === name && all[i].lang === lang) return all[i];
+    }
+    return null;
+  }
+
+  /* ---------- Chunking (keeps Chrome from cutting off long text) ---------- */
+  function chunkText(text) {
+    var max = 180;
+    var cleaned = text.replace(/\s+/g, " ").trim();
+    if (!cleaned) return [];
+    // Split into sentences, keeping Tamil and common punctuation.
+    var sentences = cleaned.match(/[^.!?…।॥\n]+[.!?…।॥]*\s*/g) || [cleaned];
+    var out = [];
+    var current = "";
+    sentences.forEach(function (s) {
+      s = s.trim();
+      if (!s) return;
+      if (s.length > max) {
+        if (current) { out.push(current); current = ""; }
+        // Split a long sentence on commas / spaces.
+        var pieces = s.match(new RegExp(".{1," + max + "}(?=\\s|$)", "g")) || [s];
+        pieces.forEach(function (p) {
+          p = p.trim();
+          if (p.length <= max) { out.push(p); return; }
+          var words = p.split(/\s+/), buf = "";
+          words.forEach(function (w) {
+            if ((buf + " " + w).trim().length > max) { if (buf) out.push(buf); buf = w; }
+            else buf = (buf + " " + w).trim();
+          });
+          if (buf) out.push(buf);
+        });
+        return;
+      }
+      if ((current + " " + s).trim().length > max) {
+        if (current) out.push(current);
+        current = s;
+      } else {
+        current = (current + " " + s).trim();
+      }
+    });
+    if (current) out.push(current);
+    return out.filter(function (c) { return c.trim().length > 0; });
+  }
+
+  /* ---------- Speaking ---------- */
+  function speakNext() {
+    if (!speaking) return;
+    if (chunkIndex >= chunks.length) {
+      finishSpeaking("<strong>Done.</strong> Finished reading your text.");
+      return;
+    }
+    var u = new SpeechSynthesisUtterance(chunks[chunkIndex]);
+    u.lang = "ta-IN";
+    var v = getSelectedVoice();
+    if (v) { u.voice = v; u.lang = v.lang || "ta-IN"; }
+    u.rate = Number(rateRange.value);
+    u.pitch = Number(pitchRange.value);
+
+    var myIndex = chunkIndex;
+    setStatus("speaking", "<strong>Reading aloud</strong> — part " + (myIndex + 1) + " of " + chunks.length + ".");
+
+    u.onend = function () {
+      if (!speaking) return;
+      chunkIndex++;
+      speakNext();
+    };
+    u.onerror = function (ev) {
+      if (!speaking) return;
+      if (ev.error === "interrupted" || ev.error === "canceled") return;
+      chunkIndex++;
+      if (chunkIndex >= chunks.length) {
+        finishSpeaking("<strong>Stopped.</strong> The voice ran into a problem — try Play again, or pick a different voice.");
+      } else {
+        speakNext();
+      }
+    };
+    synth.speak(u);
+  }
+
+  function startKeepAlive() {
+    // Chrome desktop can silently pause long speech; nudging resume helps.
+    stopKeepAlive();
+    keepAliveTimer = setInterval(function () {
+      if (synth && speaking && !paused && synth.speaking) {
+        synth.resume();
+      }
+    }, 10000);
+  }
+  function stopKeepAlive() {
+    if (keepAliveTimer) { clearInterval(keepAliveTimer); keepAliveTimer = null; }
+  }
+
+  function finishSpeaking(msgHtml) {
+    speaking = false; paused = false;
+    stopKeepAlive();
+    setStatus("", msgHtml);
+  }
+
+  function stopSpeaking() {
+    speaking = false; paused = false;
+    chunks = []; chunkIndex = 0;
+    stopKeepAlive();
+    if (synth) synth.cancel();
+  }
+
+  playBtn.addEventListener("click", function () {
+    if (!synth) return;
+    var text = textInput.value.trim();
+    if (!text) {
+      setStatus("", "<strong>No text yet.</strong> Type or paste Tamil text above — or tap the Sample button — then press Play.");
+      textInput.focus();
+      return;
+    }
+    stopSpeaking();
+    chunks = chunkText(text);
+    chunkIndex = 0;
+    if (!chunks.length) return;
+    speaking = true; paused = false;
+    startKeepAlive();
+    speakNext();
+  });
+
+  pauseBtn.addEventListener("click", function () {
+    if (!synth || !speaking) return;
+    synth.pause();
+    paused = true;
+    setStatus("paused", "<strong>Paused.</strong> Press Resume to continue reading.");
+  });
+
+  resumeBtn.addEventListener("click", function () {
+    if (!synth || !speaking) return;
+    paused = false;
+    synth.resume();
+    setStatus("speaking", "<strong>Reading aloud</strong> — part " + Math.min(chunkIndex + 1, chunks.length) + " of " + chunks.length + ".");
+  });
+
+  stopBtn.addEventListener("click", function () {
+    stopSpeaking();
+    setStatus("", "<strong>Stopped.</strong> Press Play to start again from the beginning.");
+  });
+
+  window.addEventListener("beforeunload", function () { stopSpeaking(); });
+
+  /* ---------- Init ---------- */
+  if (!synth) {
+    noSupport.classList.add("show");
+    playBtn.disabled = true;
+    voiceSelect.innerHTML = '<option value="">Speech not supported in this browser</option>';
+    voiceSelect.disabled = true;
+    setStatus("", "<strong>Not supported here.</strong> Please open this page in Google Chrome.");
+  } else {
+    populateVoices();
+    if (typeof synth.onvoiceschanged !== "undefined") {
+      synth.onvoiceschanged = populateVoices;
+    }
+    // Some browsers load voices slowly; retry a few times.
+    var tries = 0;
+    var voiceTimer = setInterval(function () {
+      tries++;
+      if (voicesLoaded) { clearInterval(voiceTimer); return; }
+      if (tries > 10) {
+        clearInterval(voiceTimer);
+        // Browser never offered any voices — say so plainly instead of "Loading…" forever.
+        voiceSelect.innerHTML = '<option value="">No voices available in this browser — speech will still be requested in Tamil (ta-IN)</option>';
+        voiceNote.classList.add("show");
+        return;
+      }
+      populateVoices();
+    }, 300);
+  }
+})();
+</script>
+</body>
+</html>
